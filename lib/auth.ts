@@ -19,9 +19,13 @@ export async function sendMagicLink(rawEmail: string, next?: string | null): Pro
     options: { emailRedirectTo: callback, shouldCreateUser: true },
   });
   if (error) {
+    // Status, code and message only (no addresses or keys). Shows in Vercel → Logs.
+    console.error("magic link failed", { status: error.status, code: error.code, message: error.message });
     // Supabase's free email sender is limited to a few emails an hour.
     if (error.status === 429) return { ok: false, error: "Too many sign-in emails. Wait a few minutes and try again" };
-    return { ok: false, error: "We couldn't send the sign-in link. Try again" };
+    // The code (e.g. unexpected_failure, email_address_invalid) helps diagnose setup problems.
+    const ref = error.code ?? (error.status ? `HTTP ${error.status}` : "network");
+    return { ok: false, error: `We couldn't send the sign-in link. Try again (${ref})` };
   }
   return { ok: true };
 }
