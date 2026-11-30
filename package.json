@@ -8,7 +8,8 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "test:detect": "tsx scripts/test-detect.ts",
-    "test:policy": "tsx scripts/test-policy.ts"
+    "test:policy": "tsx scripts/test-policy.ts",
+    "test:app": "tsx scripts/test-app.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "1.14.0",

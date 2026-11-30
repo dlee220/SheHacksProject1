@@ -8,7 +8,8 @@ import { appUrl } from "@/lib/config";
 
 export async function GET(req: NextRequest) {
   const back = (q: string) => {
-    const res = NextResponse.redirect(appUrl(`/dashboard?${q}`));
+    // Success goes straight to the scan (access is one-time); failures go back to Connect.
+    const res = NextResponse.redirect(appUrl(q.startsWith("connected=") ? `/scan?${q}` : `/connect?${q}`));
     res.cookies.delete("g_oauth_state");
     return res;
   };

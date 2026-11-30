@@ -7,7 +7,7 @@ import { appUrl } from "@/lib/config";
 /** Starts "Connect a Gmail account". Can be repeated to link several Gmail accounts. */
 export async function GET() {
   const user = await currentUser();
-  if (!user) return NextResponse.redirect(appUrl("/login?next=/dashboard"));
+  if (!user) return NextResponse.redirect(appUrl("/login?next=/connect"));
 
   const state = randomState();
   const res = NextResponse.redirect(authUrl(state));

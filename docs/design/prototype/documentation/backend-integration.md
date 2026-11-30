@@ -1,0 +1,9 @@
+# Backend integration notes
+Existing frontend uses plain JavaScript view functions and event delegation. Adapt to the team's actual stack; no framework imposed. Suggested boundaries (not implemented API endpoints):
+- Email connection: provider OAuth with explicit consent, least privilege, secure token storage/revocation, account disconnection. Never ask for passwords. Investigate metadata-only discovery first, then narrowly justified read scopes; provider verification requirements may apply. Do not send raw inbox contents to external AI by default.
+- Discovery: return service ID, display name, category, evidence type, confidence and optional date; distinguish purchase/newsletter from registration and confirmed active account. Replace demo apps array with this response.
+- Policy analysis: fetch public policy documents, jurisdiction/version/date, source URLs and clause excerpts, summary/implications/actions. Treat web documents as untrusted data; prevent prompt injection and unsafe URL fetching. Do not present illustrative findings as actual brand practices.
+- Preferences: persist user-selected monitoring separately from account deletion intent. Never perform account deletion or opt-out without explicit authorised provider action.
+- Monitoring: fetch verified public sources and policy versions on a schedule; deduplicate, track source/date/verification status and priority. Filter by selected platforms. A platform breach does not establish personal exposure. Replace demo alerts array with real results.
+- Notifications: opt-in, safe delivery preferences and minimal sensitive details; no external claims until integration is verified.
+- Security: threat model email tokens and account lists; encryption, access controls, retention limits, no unnecessary analytics, audit and testing. Avoid promises of guaranteed security. Production integration and security review are not completed.

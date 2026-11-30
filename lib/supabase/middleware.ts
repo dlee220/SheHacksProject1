@@ -3,7 +3,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { appUrl } from "../config";
 
 /** Pages that need a signed-in user. API routes check auth themselves and return 401. */
-const PROTECTED = ["/dashboard"];
+const PROTECTED = ["/footprint", "/accounts", "/radar", "/learn", "/connect", "/scan", "/smoke", "/dashboard"];
 
 /**
  * Refreshes the Supabase session cookie on every request (per @supabase/ssr docs)
@@ -33,7 +33,9 @@ export async function updateSession(request: NextRequest) {
   const { data: { user } } = await supabase.auth.getUser();
 
   const path = request.nextUrl.pathname;
-  if (!user && PROTECTED.some((p) => path === p || path.startsWith(`${p}/`))) {
+  // Sample-data screenshot mode (dev server + flag only; see lib/app-data.ts isPreview()).
+  const preview = process.env.NODE_ENV === "development" && process.env.OPTAWAY_PREVIEW === "1";
+  if (!user && !preview && PROTECTED.some((p) => path === p || path.startsWith(`${p}/`))) {
     const redirect = NextResponse.redirect(appUrl(`/login?next=${encodeURIComponent(path)}`));
     // Keep any refreshed/cleared auth cookies on the redirect.
     response.cookies.getAll().forEach((c) => redirect.cookies.set(c));

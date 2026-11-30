@@ -18,6 +18,6 @@ export function appUrl(path = "/"): string {
 }
 
 /** Only allow same-site relative paths after sign-in (blocks open redirects like //evil.com). */
-export function safeNextPath(next: string | null | undefined, fallback = "/dashboard"): string {
+export function safeNextPath(next: string | null | undefined, fallback = "/footprint"): string {
   return next && next.startsWith("/") && !next.startsWith("//") && !next.startsWith("/\\") ? next : fallback;
 }

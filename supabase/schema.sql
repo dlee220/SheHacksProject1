@@ -52,6 +52,8 @@ create table public.accounts (
   last_seen    timestamptz,
   risk_score   int not null default 0,
   risk_level   text not null default 'low' check (risk_level in ('low','medium','high')),
+  decision     text not null default 'keep' check (decision in ('keep','later','delete')),
+  monitored    boolean not null default true,   -- show on the Radar
   updated_at   timestamptz not null default now(),
   unique (mailbox_id, domain)
 );
@@ -105,6 +107,14 @@ create table public.deletion_requests (
   created_at  timestamptz not null default now()
 );
 
+-- Radar alerts the user has marked as reviewed (alerts are computed, not stored).
+create table public.alert_reviews (
+  user_id     uuid not null references auth.users(id) on delete cascade,
+  alert_key   text not null check (length(alert_key) between 3 and 300),
+  reviewed_at timestamptz not null default now(),
+  primary key (user_id, alert_key)
+);
+
 -- Row-level security
 alter table public.profiles          enable row level security;
 alter table public.mailboxes         enable row level security;
@@ -114,6 +124,7 @@ alter table public.pii_findings      enable row level security;
 alter table public.policies          enable row level security;
 alter table public.mailbox_breaches  enable row level security;
 alter table public.deletion_requests enable row level security;
+alter table public.alert_reviews     enable row level security;
 
 create policy "own profile"   on public.profiles          for select using (auth.uid() = user_id);
 create policy "own mailboxes" on public.mailboxes         for select using (auth.uid() = user_id);
@@ -121,6 +132,7 @@ create policy "own accounts"  on public.accounts          for select using (auth
 create policy "own pii"       on public.pii_findings      for select using (auth.uid() = user_id);
 create policy "own breaches"  on public.mailbox_breaches  for select using (auth.uid() = user_id);
 create policy "own requests"  on public.deletion_requests for select using (auth.uid() = user_id);
+create policy "own reviews"   on public.alert_reviews     for select using (auth.uid() = user_id);
 create policy "policies are public" on public.policies   for select to authenticated using (true);
 
 -- Table privileges, set explicitly so this works whether or not the project was created
@@ -130,7 +142,7 @@ create policy "policies are public" on public.policies   for select to authentic
 --  - service_role (server only): full access. mailbox_secrets is reachable ONLY this way.
 revoke all on all tables in schema public from anon, authenticated;
 grant select on public.profiles, public.mailboxes, public.accounts, public.pii_findings,
-  public.policies, public.mailbox_breaches, public.deletion_requests to authenticated;
+  public.policies, public.mailbox_breaches, public.deletion_requests, public.alert_reviews to authenticated;
 grant all on all tables in schema public to service_role;
 
 -- When someone signs up with a magic link, their sign-in email is already verified:

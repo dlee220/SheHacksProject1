@@ -8,18 +8,19 @@ export function LoginForm({ next }: { next?: string }) {
 
   if (state.status === "sent") {
     return (
-      <p role="status">
-        Check <strong>{state.email}</strong> for a sign-in link. Open it in this browser.
-      </p>
+      <div className="panel" role="status">
+        <h3>Check your inbox</h3>
+        <p>We sent a sign-in link to <strong>{state.email}</strong>. Open it in this browser.</p>
+      </div>
     );
   }
 
   return (
-    <form action={action} className="stack">
+    <form action={action} className="panel">
       <input type="hidden" name="next" value={next ?? ""} />
       <label htmlFor="email">Your email address</label>
-      <input id="email" name="email" type="email" autoComplete="email" required defaultValue={state.email} />
-      <button type="submit" disabled={pending}>{pending ? "Sending…" : "Email me a sign-in link"}</button>
+      <input id="email" name="email" type="email" autoComplete="email" placeholder="you@example.com" required defaultValue={state.email} />
+      <button className="primary" type="submit" disabled={pending}>{pending ? "Sending…" : "Email me a sign-in link →"}</button>
       {state.status === "error" && <p role="alert" className="error">{state.message}</p>}
     </form>
   );

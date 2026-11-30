@@ -24,22 +24,14 @@ hand on the Vercel production URL (we use Claude Code on the web; there is no lo
 **Done when:** a real scan of the demo inbox produces accounts in Supabase.
 
 ## Phase 1 – UI ("Where is my information?")
-Screens (mobile, PWA manifest, bottom tabs):
-1. **Welcome / sign in:** the problem in one line, magic-link sign-in,
-   "We never store your emails".
-2. **Add your addresses:** list of verified addresses; "Connect Gmail" (repeatable);
-   "Add another address" → code entry. Explain: Gmail = scanned + monitored,
-   others = monitored for breaches.
-3. **Scanning:** starts automatically right after "Connect Gmail" (access is one-time),
-   progress with a live count, then "Access to your inbox has been cancelled" and the dashboard.
-4. **Accounts (dashboard):** headline answers: how many companies have your address,
-   your date of birth, your phone, your card. Tabs: Confirmed / Potential.
-   Sorted by risk. Filter chips by info type (address, DOB, phone, payment).
-5. **Account detail:** what they hold (with evidence), breach history, policy summary
-   (Phase 2), "Request deletion" (Phase 3).
-6. **Breaches:** your addresses' breaches + breached companies you use,
-   with what was exposed.
-7. **Requests:** placeholder until Phase 3.
+Built from the designer's prototype (`docs/design/prototype/`), ported to Next.js.
+- [x] Welcome, sign-in, Connect (Gmail one-time + verify other addresses), Scan (real).
+- [x] Footprint (search, categories, risk), Accounts (watch toggles, To delete).
+- [x] Account page: advice verdict with evidence, policy summary with quotes, your data,
+  guidance (settings + deletion route via the user's own mail app), updates, decision.
+- [x] Radar: breaches (HIBP catalogue), policy changes, reviews; mark reviewed.
+- [x] Learn. Migration 003 (decision, monitored, alert_reviews).
+- [ ] PWA manifest/icons; Terms of service summaries; notifications.
 
 ## Phase 2 – Policy analysis
 Design and rules: `.claude/skills/policy-analysis/`. Code: `lib/policy/`.
