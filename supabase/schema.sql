@@ -123,6 +123,16 @@ create policy "own breaches"  on public.mailbox_breaches  for select using (auth
 create policy "own requests"  on public.deletion_requests for select using (auth.uid() = user_id);
 create policy "policies are public" on public.policies   for select to authenticated using (true);
 
+-- Table privileges, set explicitly so this works whether or not the project was created
+-- with "Grant API access to new tables automatically". RLS still applies on top.
+--  - anon (signed out): nothing.
+--  - authenticated (signed in): read only; all writes go through the server.
+--  - service_role (server only): full access. mailbox_secrets is reachable ONLY this way.
+revoke all on all tables in schema public from anon, authenticated;
+grant select on public.profiles, public.mailboxes, public.accounts, public.pii_findings,
+  public.policies, public.mailbox_breaches, public.deletion_requests to authenticated;
+grant all on all tables in schema public to service_role;
+
 -- When someone signs up with a magic link, their sign-in email is already verified:
 -- create their profile and register it as their first mailbox.
 create or replace function public.handle_new_user()
