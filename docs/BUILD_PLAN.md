@@ -16,6 +16,8 @@ hand on the Vercel production URL (we use Claude Code on the web; there is no lo
 - [x] `middleware.ts` for Supabase session refresh (per @supabase/ssr docs); redirects
   signed-out users away from `/dashboard`.
 - [x] Temporary `/dashboard` smoke-test page: connect Gmail, scan, check breaches, view JSON.
+- [x] One-time Gmail access: online token in an encrypted cookie, revoked after the scan;
+  no tokens in the database.
 - [ ] User: set up Vercel, Supabase, Google Cloud and env vars (README §1–5).
 - [ ] Smoke test on the production URL (README §6). Fix anything that breaks.
 
@@ -28,7 +30,8 @@ Screens (mobile, PWA manifest, bottom tabs):
 2. **Add your addresses:** list of verified addresses; "Connect Gmail" (repeatable);
    "Add another address" → code entry. Explain: Gmail = scanned + monitored,
    others = monitored for breaches.
-3. **Scanning:** progress with a live count; then lands on the dashboard.
+3. **Scanning:** starts automatically right after "Connect Gmail" (access is one-time),
+   progress with a live count, then "Access to your inbox has been cancelled" and the dashboard.
 4. **Accounts (dashboard):** headline answers: how many companies have your address,
    your date of birth, your phone, your card. Tabs: Confirmed / Potential.
    Sorted by risk. Filter chips by info type (address, DOB, phone, payment).

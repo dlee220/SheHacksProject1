@@ -8,7 +8,6 @@ export const metadata = { title: `Smoke test · ${APP_NAME}` };
 const CONNECT_MESSAGES: Record<string, string> = {
   cancelled: "Gmail connection cancelled.",
   failed: "Couldn't connect Gmail. Check the Google Cloud redirect URI and that this address is a test user.",
-  no_refresh_token: "Google didn't return a refresh token. Remove the app at myaccount.google.com/permissions and connect again.",
 };
 
 /**
@@ -34,7 +33,11 @@ export default async function Dashboard({
     <main className="page stack">
       <h1>Smoke test</h1>
       <p className="muted">Signed in as {user.email}. Temporary page for checking the backend works.</p>
-      {connected && <p role="status">Connected {connected}.</p>}
+      {connected && (
+        <p role="status">
+          Connected {connected}. Scan it now: access is one-time, lasts up to an hour, and is cancelled as soon as the scan finishes.
+        </p>
+      )}
       {connect && <p role="alert" className="error">{CONNECT_MESSAGES[connect] ?? "Something went wrong."}</p>}
 
       <SmokeTest mailboxes={mailboxes ?? []} />

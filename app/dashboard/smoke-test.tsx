@@ -51,7 +51,7 @@ export function SmokeTest({ mailboxes }: { mailboxes: Mailbox[] }) {
               <br />
               <span className="muted">
                 {m.verified_at ? `Verified (${m.verified_via})` : "Not verified"} ·{" "}
-                {m.scan_enabled ? `Last scan: ${fmt(m.last_scan_at)}` : "Not connected for scanning"}
+                {m.scan_enabled ? `Gmail · last scan: ${fmt(m.last_scan_at)}` : "Breach monitoring only"}
               </span>
             </span>
             {m.scan_enabled && (

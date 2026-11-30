@@ -13,7 +13,7 @@ create table public.profiles (
 
 -- Every email address a user has proven they own.
 --   verified_via: 'signup' (magic-link sign-in), 'google' (Gmail OAuth), 'code' (6-digit code)
---   scan_enabled: true only for mailboxes we can read (Gmail OAuth)
+--   scan_enabled: true for Gmail mailboxes (scanned once per "Connect Gmail", never stored access)
 create table public.mailboxes (
   id            uuid primary key default gen_random_uuid(),
   user_id       uuid not null references auth.users(id) on delete cascade,
@@ -28,10 +28,10 @@ create table public.mailboxes (
 );
 
 -- Secrets live in their own table with RLS on and NO policies,
--- so only the service role can ever read them.
+-- so only the service role can ever read them. Gmail tokens are NOT stored anywhere:
+-- access is one-time (see lib/gmail-access.ts). This only holds email verification codes.
 create table public.mailbox_secrets (
   mailbox_id        uuid primary key references public.mailboxes(id) on delete cascade,
-  refresh_token_enc text,
   verify_code_hash  text,
   verify_expires_at timestamptz,
   verify_attempts   int not null default 0
