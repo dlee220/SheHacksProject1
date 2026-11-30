@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { currentUser } from "@/lib/supabase/server";
 import { adminClient } from "@/lib/supabase/admin";
-import { analyseDomainForUser, isDue, type PolicyRunResult } from "@/lib/policy";
+import type { PolicyRunResult } from "@/lib/policy";
 import type { PolicyAnalysis } from "@/lib/policy/types";
 
 export const maxDuration = 300; // seconds; depends on your Vercel plan
@@ -23,6 +23,17 @@ export async function POST(req: NextRequest) {
       error: "Policy analysis isn't set up yet: add ANTHROPIC_API_KEY and ANTHROPIC_MODEL in Vercel, then redeploy.",
     }, { status: 503 });
   }
+
+  // Load the pipeline (jsdom etc.) only when it's actually needed, so a missing key or a
+  // library that can't start on this server gives a clear JSON error instead of a crash.
+  let pipeline: typeof import("@/lib/policy");
+  try {
+    pipeline = await import("@/lib/policy");
+  } catch (e: unknown) {
+    console.error("policy pipeline failed to load", { message: e instanceof Error ? e.message : String(e) });
+    return NextResponse.json({ error: "Policy analysis couldn't start on this server. Check Vercel → Logs." }, { status: 500 });
+  }
+  const { analyseDomainForUser, isDue } = pipeline;
 
   let body: { domain?: unknown; force?: unknown } = {};
   try { body = await req.json(); } catch { /* empty body is fine */ }
