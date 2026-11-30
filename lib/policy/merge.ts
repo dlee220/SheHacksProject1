@@ -113,7 +113,8 @@ export function mergeChunks(chunks: ChunkAnalysis[], policyUrl: string, dropped:
       a.evidence.governing_law = c.governing_law.quote ?? undefined;
     }
     for (const u of c.user_controls) {
-      if (!a.user_controls.some((x) => x.control === u.control && x.url === u.url)) a.user_controls.push(u);
+      // Same setting = same control type and same quote (two different "other" settings can share a null URL).
+      if (!a.user_controls.some((x) => x.control === u.control && x.quote === u.quote)) a.user_controls.push(u);
     }
     if (c.notes.trim()) notes.add(c.notes.trim());
   }

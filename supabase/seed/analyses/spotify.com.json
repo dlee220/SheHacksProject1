@@ -1,0 +1,37 @@
+{
+  "policy_last_updated": { "date": "2026-06-12", "quote": "Effective as of 12 June 2026" },
+  "policy_region": "not_stated",
+  "data_collected": [
+    { "type": "name", "quote": "It will include information such as: name date of birth payment method type (e.g. credit or debit card)" },
+    { "type": "email", "quote": "This may include your: display name email address password phone number date of birth gender street address (see further details below) country" },
+    { "type": "phone", "quote": "display name email address password phone number" },
+    { "type": "address", "quote": "We may ask for and process your street address for the following reasons" },
+    { "type": "dob", "quote": "password phone number date of birth gender" },
+    { "type": "payment", "quote": "if using a debit or credit card, the card type, expiry date and certain digits of your card number." },
+    { "type": "government_id", "quote": "identity document verification: a photo of your identity document is used to confirm your age." },
+    { "type": "biometrics", "quote": "facial age estimation: a photo of your face which is used to estimate your age" },
+    { "type": "location", "quote": "Spotify will only use your precise location data with your permission." },
+    { "type": "device_identifiers", "quote": "online identifiers such as cookie data and IP addresses information about the devices you use such as: device IDs" },
+    { "type": "browsing_activity", "quote": "search queries streaming history playlists you create your library browsing history account settings" },
+    { "type": "purchase_history", "quote": "details of your purchase and payment history" },
+    { "type": "photos_media", "quote": "content you post to any part of the Spotify Service. For example: images, audio, text, titles, descriptions, communications, and other types of content" },
+    { "type": "messages", "quote": "Message data means text or other content you send directly to another user." },
+    { "type": "other", "quote": "Voice data means audio recordings of your voice." }
+  ],
+  "sells_data": { "answer": "not_stated", "quote": null },
+  "shares_for_ads": { "answer": "yes", "quote": "So they can help us deliver more relevant advertising to you on the Spotify Service, and help measure the effectiveness of ads. For example, our ad partners help us facilitate tailored advertising." },
+  "data_stored_overseas": { "answer": "yes", "countries": [], "quote": "Because of the global nature of our business, Spotify shares your personal data internationally with the categories of recipients listed in Section 5 above." },
+  "retention_after_deletion": { "summary": "Most data is deleted or de-identified, but some is kept longer for legal and safety reasons, with no fixed period stated.", "quote": "After your account is deleted, we keep some data for a longer time period but for very limited purposes. For example, we may be subject to legal or contractual obligations that require this." },
+  "deletion_method": { "answer": "form", "quote": "to request erasure of your account data from Spotify, follow the steps on our support page" },
+  "deletion_url": { "url": null, "quote": null },
+  "privacy_contact_email": { "email": "privacy@spotify.com", "quote": "email us at: privacy@spotify.com" },
+  "governing_law": { "law": "GDPR", "quote": "These laws include the General Data Protection Regulation, or 'GDPR'." },
+  "user_controls": [
+    { "control": "ad_personalisation", "how": "Turn off the 'Tailored Ads' setting in your Spotify account privacy settings.", "url": null, "quote": "You can control tailored advertising through the 'Tailored Ads' setting." },
+    { "control": "marketing_emails", "how": "Choose which marketing messages you get in Spotify's Notification Settings.", "url": null, "quote": "Notification Settings: Set which marketing communications you get from Spotify." },
+    { "control": "data_sharing", "how": "In the app's 'Social' settings, start a Private session or stop sharing what you listen to with followers.", "url": null, "quote": "On the 'Social' setting, you can: start a Private session choose whether to share what you listen to on Spotify with your followers" },
+    { "control": "data_sharing", "how": "Remove connected third-party apps and devices under 'Apps' in your account.", "url": null, "quote": "You can see and remove many third party connections under ‘Apps’ in your account." },
+    { "control": "location", "how": "Turn off Spotify's precise location access in your device settings.", "url": null, "quote": "You can grant this access through the in-app pop-up and in your device settings." }
+  ],
+  "notes": "Policy from Spotify AB in Sweden, written around the GDPR; served on the Australian site but doesn't mention Australian law."
+}

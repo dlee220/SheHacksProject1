@@ -1,0 +1,102 @@
+{
+  "policy_last_updated": {
+    "date": "2026-11-02",
+    "quote": "This Privacy Policy was last updated on November 02, 2026."
+  },
+  "policy_region": "global",
+  "data_collected": [
+    { "type": "name", "quote": "such as a username, your first and last names, birthdate, phone number, profession, physical and e-mail address" },
+    { "type": "email", "quote": "such as a username, your first and last names, birthdate, phone number, profession, physical and e-mail address" },
+    { "type": "phone", "quote": "such as a username, your first and last names, birthdate, phone number, profession, physical and e-mail address" },
+    { "type": "address", "quote": "such as a username, your first and last names, birthdate, phone number, profession, physical and e-mail address" },
+    { "type": "dob", "quote": "such as a username, your first and last names, birthdate, phone number, profession, physical and e-mail address" },
+    { "type": "location", "quote": "Canva may collect your precise or approximate location:" },
+    { "type": "device_identifiers", "quote": "Device Identifiers used by Canva include the Android Advertising ID and iOS Advertising Identifier." },
+    { "type": "browsing_activity", "quote": "These server logs may include anonymous information such as your web request, browser type, referring / exit pages and URLs" },
+    { "type": "photos_media", "quote": "We receive content that you create within Canva and media you upload, such as designs, images, documents, videos, and metadata about your content." },
+    { "type": "messages", "quote": "We also collect any messages you send us through the Service (such as user feedback, search queries and prompts)" },
+    { "type": "purchase_history", "quote": "using information we collect about you (like your spending, platform usage, occupation and employer)" },
+    { "type": "other", "quote": "Examples of the information we may obtain from such third parties include your company, company size, job title and seniority, industry and other profile information." }
+  ],
+  "sells_data": { "answer": "not_stated", "quote": null },
+  "shares_for_ads": {
+    "answer": "yes",
+    "quote": "Canva may share certain information with our third party advertising partners, such as your email address, location, cookie information and information relating to your use of our Service"
+  },
+  "data_stored_overseas": {
+    "answer": "yes",
+    "countries": ["United States", "Australia", "Singapore", "European Union", "United Kingdom", "Philippines", "New Zealand"],
+    "quote": "Your information collected through the Service will be stored and processed in the United States, Australia, Singapore, European Union, United Kingdom, Philippines and New Zealand"
+  },
+  "retention_after_deletion": {
+    "summary": "No fixed period stated: kept for a \"commercially reasonable time\", plus for legal, audit, backup and archive purposes.",
+    "quote": "Following termination or deactivation of your user account, Canva will retain your profile information and User Content for a commercially reasonable time, and for as long as we have a valid purpose to do so."
+  },
+  "deletion_method": {
+    "answer": "email",
+    "quote": "Should you wish to make a request in respect of your personal information please contact us here"
+  },
+  "deletion_url": { "url": null, "quote": null },
+  "privacy_contact_email": { "email": null, "quote": null },
+  "governing_law": {
+    "law": "GDPR and UK GDPR (for users in Europe)",
+    "quote": "Canva processes your personal data in accordance with European laws and regulations, such as the General Data Protection Regulation (GDPR) and UK General Data Protection Regulation (UK GDPR)."
+  },
+  "user_controls": [
+    {
+      "control": "marketing_emails",
+      "how": "Turn off marketing messages under Message Preferences in your Canva account settings, or click the unsubscribe link in any marketing email.",
+      "url": null,
+      "quote": "You can opt out of receiving marketing messages in the “Message Preferences” section of Your Account settings here"
+    },
+    {
+      "control": "ad_personalisation",
+      "how": "Use the LiveRamp opt-out link in the policy, or contact Canva, to stop your email being matched for ads.",
+      "url": null,
+      "quote": "You can opt out of having your email matched by Liveramp here"
+    },
+    {
+      "control": "ad_personalisation",
+      "how": "Block or delete cookies and tracking tools in your browser or device settings to stop tracking used for targeted ads.",
+      "url": null,
+      "quote": "Note that disabling cookies and/or other tracking tools prevents Canva or its business partners from tracking your browser’s activities in relation to the Service, and for use in targeted advertising activities by Canva, including via third-party websites."
+    },
+    {
+      "control": "data_sharing",
+      "how": "If you're in the US, use the \"Do not sell or share my personal information\" banner or contact Canva to opt out of selling or sharing.",
+      "url": null,
+      "quote": "You can opt out by following the instructions on the “Do not sell or share my personal information” banner, or by contacting us here"
+    },
+    {
+      "control": "data_sharing",
+      "how": "Use the opt-out link in the policy, or contact Canva, to stop Canva adding data about you from third-party providers.",
+      "url": null,
+      "quote": "You can opt out of Canva collecting more data about you from third-party providers to tailor your experience and messages we send you here"
+    },
+    {
+      "control": "other",
+      "how": "Turn off use of your data for AI training on the privacy controls page in your privacy settings.",
+      "url": null,
+      "quote": "You can manage the use of your data for training AI to improve our Service in the privacy controls page under your privacy settings"
+    },
+    {
+      "control": "other",
+      "how": "Manage or remove the Memories Canva stores about you in your AI personalisation settings.",
+      "url": null,
+      "quote": "You can manage your Memories in your AI personalization settings"
+    },
+    {
+      "control": "other",
+      "how": "Turn off the 'Share my design usage with collaborators' toggle in your privacy settings to hide your email and usage from collaborators.",
+      "url": null,
+      "quote": "you can make your email and usage metrics anonymous by turning the 'Share my design usage with collaborators' toggle off in your privacy settings"
+    },
+    {
+      "control": "other",
+      "how": "Revoke Canva's YouTube app access to your data on Google's security settings page.",
+      "url": "https://security.google.com/settings/security/permissions",
+      "quote": "For the YouTube application, you can revoke Canva’s YouTube application’s access to your data via the Google security settings page at https://security.google.com/settings/security/permissions"
+    }
+  ],
+  "notes": "Global policy with EU and US sections; says it doesn't sell to ad networks for their own marketing but offers US users an opt-out of \"selling or sharing\"; deletion requests go through a \"contact us\" link (privacy@edpo.com is only the EU/UK representative)."
+}

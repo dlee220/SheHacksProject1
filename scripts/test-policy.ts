@@ -152,6 +152,12 @@ const conflict = mergeChunks([
 ], "u", 0);
 check(conflict.sells_data === "yes" && /both yes and no/.test(conflict.notes), "conflicting chunks: protective 'yes' wins, noted");
 
+const twoOthers = mergeChunks([{ ...blank, user_controls: [
+  { control: "other", how: "Change cookie settings.", url: null, quote: "You can change your cookie settings" },
+  { control: "other", how: "Object to AI training.", url: null, quote: "You can object to AI training" },
+] }, { ...blank, user_controls: [{ control: "other", how: "Change cookie settings.", url: null, quote: "You can change your cookie settings" }] }], "u", 0);
+check(twoOthers.user_controls.length === 2, "two different 'other' settings both kept; exact repeat merged");
+
 // ── Risk wording never treats "not stated" as "no" ─────────────────────────
 const r1 = scoreRisk({ pii: [], policy: { status: "ok", deletion_method: "not_stated" } });
 check(r1.reasons.includes("Policy doesn't say how to delete your account") && !r1.reasons.includes("No self-serve account deletion"), "not_stated deletion has its own wording");

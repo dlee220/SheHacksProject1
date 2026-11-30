@@ -199,6 +199,17 @@ To test: set `ANTHROPIC_API_KEY` and `ANTHROPIC_MODEL` in Vercel, redeploy, then
 **Analyse privacy policies** on `/dashboard` and **Show dashboard data**.
 Roughly US$0.07–0.30 per policy; set a spend limit in the Anthropic Console.
 
+### Demo: pre-computed policies (no API cost)
+`supabase/seed/policies.sql` holds analyses for the demo companies, made in a Claude
+Code session from each company's live policy, with every quote verified by the app's
+own validator. Load it once: Supabase → SQL Editor → New query → paste the file → Run.
+Then re-scan the demo inbox; risk scores pick the policies up automatically.
+Source analyses are in `supabase/seed/analyses/` (rebuild the SQL with
+`scripts/build-policy-seed.ts`). Included now: eBay, Instagram, Kmart, Pinterest, Sephora.
+Ready for later: Canva, Uber, Spotify, MECCA. Sephora blocks automated access and
+Instagram's reachable page is a summary, so their text was pasted from a browser
+(relevant sections kept verbatim for quote checking).
+
 ## Next steps
 1. UI: connect mailboxes, scanning screen, dashboard, account detail (replaces `/dashboard`).
 2. Policy analysis: review real results, tune, keep/delete advice (see BUILD_PLAN Phase 2).

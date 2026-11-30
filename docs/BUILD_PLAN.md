@@ -63,8 +63,14 @@ Design and rules: `.claude/skills/policy-analysis/`. Code: `lib/policy/`.
 - [x] `npm run test:policy`: offline tests with invented policy text.
 - [ ] User: add `ANTHROPIC_API_KEY` + `ANTHROPIC_MODEL` in Vercel; run on 3 real
   policies (Instagram, Pinterest + 1) and review the results before UI wiring.
-- [ ] Tune the prompt on real results; pre-compute the demo inbox's companies (same
-  button, signed in as the demo account; replaces a local `scripts/analyse-policies.ts`).
+- [x] Demo pre-compute without API cost: policies fetched with the pipeline in a Claude
+  Code session, analysed by Claude there, verified with the app's validator, and
+  written to `supabase/seed/policies.sql` (`scripts/build-policy-seed.ts`).
+  Focus companies done: eBay, Instagram, Kmart, Pinterest, Sephora (Instagram and
+  Sephora from browser-pasted text: Sephora blocks automated access; Instagram's
+  reachable page is a summary).
+- [ ] Later: add Canva, Uber, Spotify, MECCA to the seed (analyses already in
+  `supabase/seed/analyses/`).
 - [ ] Keep / delete advice: fixed rules in `lib/advice.ts` with tests (Claude extracts
   facts, rules decide), every reason linked to its evidence.
 - [ ] Later: headless browser for JS-only policies; PDF policies.

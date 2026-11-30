@@ -1,0 +1,39 @@
+{
+  "policy_last_updated": { "date": "2026-10-22", "quote": "Last updated: October 22, 2026" },
+  "policy_region": "global",
+  "data_collected": [
+    { "type": "name", "quote": "Address Contact info (i.e., email or phone number) First and last name" },
+    { "type": "email", "quote": "Contact info (i.e., email or phone number)" },
+    { "type": "phone", "quote": "Login name and password Phone number Payment method" },
+    { "type": "address", "quote": "Order infoDelivery address (including with restaurants/merchants that use their own delivery people to fulfill your order)" },
+    { "type": "payment", "quote": "Payment method (including related payment verification information)" },
+    { "type": "dob", "quote": "We collect your date of birth and/or age to verify your eligibility to use age-restricted products or services" },
+    { "type": "government_id", "quote": "Government-issued identification documents, such as driver’s licenses or passports" },
+    { "type": "biometrics", "quote": "This may include biometric data that allows you to be identified based on your physical or biological characteristics." },
+    { "type": "location", "quote": "Approximate location Precise location" },
+    { "type": "device_identifiers", "quote": "Advertising identifiers Browser type Device motion data Device IP address or other unique device identifiers" },
+    { "type": "browsing_activity", "quote": "App crashes and other system activity Access dates and times App features or pages viewed Uber search history" },
+    { "type": "purchase_history", "quote": "Statistics derived from past trip/order information" },
+    { "type": "photos_media", "quote": "Uploaded photos and audio or video recordings, including in-app audio recordings, and user generated content" },
+    { "type": "messages", "quote": "Content (including audio recordings, recordings of phone calls, call transcripts, and chat logs)" },
+    { "type": "financial", "quote": "Debit or credit card activity information" },
+    { "type": "other", "quote": "Gender or inferred gender (using first name)" }
+  ],
+  "sells_data": { "answer": "not_stated", "quote": null },
+  "shares_for_ads": { "answer": "yes", "quote": "We share data - including advertising or device identifier, hashed email address, approximate location, current trip or order information, and ad interaction data - with these intermediaries to enable their services" },
+  "data_stored_overseas": { "answer": "yes", "countries": ["United States"], "quote": "This may result in processing of your personal data in countries, including the United States, whose data protection laws may differ from those where you live or are located." },
+  "retention_after_deletion": { "summary": "Most data is deleted within 90 days, but some is kept longer for safety, fraud, legal reasons or unresolved disputes.", "quote": "We generally delete data within 90 days of an account deletion request, except where retention is necessary for the above reasons." },
+  "deletion_method": { "answer": "self_serve", "quote": "You may request that we delete your account through the Privacy menus in the Uber app, or through Uber’s website (Riders and Order Recipients here; Guest Users here)." },
+  "deletion_url": { "url": null, "quote": null },
+  "privacy_contact_email": { "email": null, "quote": null },
+  "governing_law": { "law": "Australian Privacy Principles", "quote": "You may contact Uber here regarding our compliance with the Australian Privacy Principles." },
+  "user_controls": [
+    { "control": "ad_personalisation", "how": "Choose in the Uber app whether your trip, order or search history is used to personalise the ads you see.", "url": null, "quote": "You can choose whether Uber uses your Uber trip, order or search history to personalize the ads you see on Uber or Uber Eats and Postmates." },
+    { "control": "marketing_emails", "how": "Turn off marketing emails and push notifications from Uber in your marketing choices.", "url": null, "quote": "You may also choose here whether to receive any marketing emails or push notifications from Uber." },
+    { "control": "location", "how": "Turn Uber's access to your phone's location on or off in the Location sharing menu of Uber's Privacy Center.", "url": null, "quote": "You can enable/disable Uber’s collection of your mobile device location data through your device settings, which are accessible via the Location sharing menu in Uber’s Privacy Center." },
+    { "control": "data_sharing", "how": "Review and remove third-party apps that can access your Uber account data.", "url": null, "quote": "You may authorize third-party applications to access your Uber account data to enable additional features. You can review/withdraw access by third-party applications here." },
+    { "control": "other", "how": "Choose whether Uber personalises its marketing messages in the Ads and Data menu of Uber's Privacy Center.", "url": null, "quote": "You can choose whether Uber may personalize marketing communications (such as emails, push notifications and in-app messages) about Uber products and services here or in the Ads and Data menu in Uber’s Privacy Center." },
+    { "control": "other", "how": "Ask Uber to stop using, or limit its use of, some or all of your data.", "url": null, "quote": "You may request that we stop using all or some of your data, or that we limit our use of your data." }
+  ],
+  "notes": "Global notice for riders and Uber Eats customers, with country-specific sections including Australia; some uses don't apply in the EEA, UK or Switzerland."
+}

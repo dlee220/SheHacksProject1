@@ -1,0 +1,38 @@
+{
+  "policy_last_updated": { "date": null, "quote": null },
+  "policy_region": "global",
+  "data_collected": [
+    { "type": "name", "quote": "Data that identifies you, such as your name, address, telephone numbers, email addresses, username, information contained in government issued IDs, or tax identification number that you provide when setting up your eBay account or at a later date." },
+    { "type": "email", "quote": "Data that identifies you, such as your name, address, telephone numbers, email addresses, username, information contained in government issued IDs, or tax identification number that you provide when setting up your eBay account or at a later date." },
+    { "type": "phone", "quote": "Data that identifies you, such as your name, address, telephone numbers, email addresses, username, information contained in government issued IDs, or tax identification number that you provide when setting up your eBay account or at a later date." },
+    { "type": "address", "quote": "Shipping, billing, and other information you provide, as well as information required for customs clearance" },
+    { "type": "dob", "quote": "If you use our Services as a seller, additional identification data such as government-issued ID (e.g. passport, social security number), date of birth, tax identification numbers (such as VAT identification number)" },
+    { "type": "government_id", "quote": "If you use our Services as a seller, additional identification data such as government-issued ID (e.g. passport, social security number), date of birth, tax identification numbers (such as VAT identification number)" },
+    { "type": "payment", "quote": "Financial information (e.g. credit card and account numbers, transaction details, and form of payment)." },
+    { "type": "financial", "quote": "Data from credit agencies or bureaus (e.g. credit reports/checks, identity confirmation, data for risk modelling and setting of credit limits)." },
+    { "type": "location", "quote": "Location and geolocation data, including your general location data (e.g. IP address or region inferred from account or device information) and, with your permission, or as otherwise permitted by law, the precise location data from your mobile device." },
+    { "type": "device_identifiers", "quote": "Model or device type, operating system and version, browser type and settings, device ID or individual device identifier, advertisement ID, individual device token, and cookie-related data (e.g. cookie ID)." },
+    { "type": "browsing_activity", "quote": "Data about the pages you visit, the access time, frequency and duration of visits, the links on which you click and other actions you take as part of your use of our Services and in advertising and email content." },
+    { "type": "purchase_history", "quote": "Data regarding bids, purchases, or sales that you provide in a transaction, including during eBay Live events." },
+    { "type": "messages", "quote": "Content that you share with other users through our messaging tools" },
+    { "type": "photos_media", "quote": "identification documents and information contained on IDs, selfie photos, and other information (such as bank account number)" },
+    { "type": "biometrics", "quote": "Provision of identity verification options involving processing of your biometric data to identify you or verify your age, and further prevent fraud and reduce other risks on our platform." },
+    { "type": "other", "quote": "In some cases: age, gender, country of birth, nationality, country of residence, employment status, family status, interests and preferences." }
+  ],
+  "sells_data": { "answer": "not_stated", "quote": null },
+  "shares_for_ads": { "answer": "yes", "quote": "For users outside the European Economic Area (EEA), Switzerland and the United Kingdom: Advertising and content personalisation, measurement and analytics, on and off our sites, as explained on our AdChoice page" },
+  "data_stored_overseas": { "answer": "yes", "countries": ["India", "Philippines", "Switzerland", "UK", "USA"], "quote": "Your personal data may be disclosed to recipients located overseas including but not limited to: India, Philippines, Switzerland, UK and USA." },
+  "retention_after_deletion": { "summary": "No fixed period stated; some data is kept longer for legal, tax, accounting or fraud-prevention reasons.", "quote": "unless we are legally obliged or permitted to keep your personal data longer (e.g. for legal compliance, tax, accounting or auditing purposes, or to detect and prevent fraudulent or illegal activity on eBay)" },
+  "deletion_method": { "answer": "form", "quote": "You can exercise your rights as a data subject via our Privacy Contact page" },
+  "deletion_url": { "url": null, "quote": null },
+  "privacy_contact_email": { "email": null, "quote": null },
+  "governing_law": { "law": null, "quote": null },
+  "user_controls": [
+    { "control": "marketing_emails", "how": "Change your marketing preferences in My eBay under Communication Preferences, or click the unsubscribe link at the bottom of any marketing email.", "url": null, "quote": "If you would like to change your preferences regarding eBay communications (including marketing communications), you can do so at any time through your account in My eBay under \"Communication Preferences\"." },
+    { "control": "ad_personalisation", "how": "Go to eBay's AdChoice advertising preferences page to manage personalised advertising.", "url": null, "quote": "AdChoice - eBay Advertising Preferences - opens in new window or tab (all users) to manage your preferences." },
+    { "control": "location", "how": "Turn off precise location for eBay in your phone's settings.", "url": null, "quote": "Most mobile devices allow you to manage or disable precise location services in the device settings." },
+    { "control": "other", "how": "Block or manage cookies in your browser or device settings.", "url": null, "quote": "You can manage your cookie settings in your browser or device settings." },
+    { "control": "other", "how": "Object to eBay using your personal data to train AI, via its Artificial Intelligence at eBay page (available to some users).", "url": null, "quote": "including the right to object - opens in new window or tab to such processing for certain users, visit our Artificial Intelligence at eBay page." }
+  ],
+  "notes": "Global eBay notice with no Australia-specific section; the current version's effective date isn't stated in the text."
+}
