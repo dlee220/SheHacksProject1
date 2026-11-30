@@ -1,5 +1,6 @@
 import { google, gmail_v1 } from "googleapis";
 import { BODY_WORTHY, classifyMessage, type MessageMeta } from "./detect";
+import { appUrl } from "./config";
 
 const SCOPES = ["https://www.googleapis.com/auth/gmail.readonly"];
 
@@ -7,7 +8,8 @@ export function oauthClient() {
   return new google.auth.OAuth2(
     process.env.GOOGLE_CLIENT_ID,
     process.env.GOOGLE_CLIENT_SECRET,
-    process.env.GOOGLE_REDIRECT_URI,
+    // Must match an Authorised redirect URI on the Google OAuth client exactly.
+    appUrl("/api/mailboxes/google/callback"),
   );
 }
 

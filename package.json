@@ -1,5 +1,5 @@
 {
-  "name": "footprint",
+  "name": "privacy-project",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -10,19 +10,19 @@
     "test:detect": "tsx scripts/test-detect.ts"
   },
   "dependencies": {
-    "@supabase/ssr": "0.5.2",
-    "@supabase/supabase-js": "2.47.10",
+    "@supabase/ssr": "0.12.7",
+    "@supabase/supabase-js": "2.119.2",
     "googleapis": "144.0.0",
-    "next": "15.1.6",
-    "react": "19.0.0",
-    "react-dom": "19.0.0",
-    "resend": "4.0.1",
+    "next": "15.5.29",
+    "react": "19.1.10",
+    "react-dom": "19.1.10",
+    "resend": "4.8.0",
     "tldts": "6.1.70"
   },
   "devDependencies": {
     "@types/node": "22.10.5",
-    "@types/react": "19.0.4",
-    "@types/react-dom": "19.0.2",
+    "@types/react": "19.1.17",
+    "@types/react-dom": "19.1.11",
     "tsx": "4.19.2",
     "typescript": "5.7.3"
   }

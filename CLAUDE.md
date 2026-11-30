@@ -1,4 +1,6 @@
-# Footprint
+# Privacy Project (working name)
+
+The product has no final name. Never hard-code it: import `APP_NAME` from `lib/config.ts`.
 
 ## The problem we're solving
 **"Where is my information stored online, and how do I delete it?"**
@@ -15,7 +17,13 @@ If a feature doesn't serve one of those, it waits.
 - Prototype for a presentation. Web app first, styled as a mobile app (PWA).
   A React Native (Expo) app comes later, so keep business logic in `lib/`, not in components.
 - **Backend engine is written but has never been run against real services.**
-  `npm run test:detect` and `npm run typecheck` pass offline.
+  `npm run test:detect`, `npm run typecheck` and `npm run build` pass offline.
+  Phase 0 code (sign-in, callback, middleware, smoke-test page) is in; next step is
+  the user's smoke test on Vercel.
+- **Workflow: Claude Code on the web + Vercel. No localhost.** The cloud session has no
+  secrets and can't reach Supabase, Google or the deployed app. Verify with typecheck,
+  tests and `npm run build`; for UI, use Playwright screenshots with mocked data. The
+  user tests real flows on the Vercel production URL and pastes back results.
 - See `docs/BUILD_PLAN.md` for the task order and `docs/PROMPTS.md` for the phases.
 
 ## Stack
@@ -28,11 +36,15 @@ If a feature doesn't serve one of those, it waits.
 - Deploy: Vercel
 
 ## Commands
-- `npm run dev`: local dev at http://localhost:3000
 - `npm run typecheck`: must pass before finishing any task
 - `npm run test:detect`: offline detection tests; must pass before finishing any task
+- `npm run build`: what Vercel runs; must pass before pushing (dummy `NEXT_PUBLIC_*` env is fine)
+- `npm run dev`: only if someone runs locally (we normally don't)
 
 ## Layout
+- `lib/config.ts`: `APP_NAME`, `appUrl()` (all redirects come from `NEXT_PUBLIC_APP_URL`), `safeNextPath()`
+- `lib/auth.ts`: send magic link; `app/login`, `app/auth/callback`, `app/auth/sign-out`
+- `middleware.ts` + `lib/supabase/middleware.ts`: session refresh, protects `/dashboard`
 - `lib/detect.ts`: classifies emails, decides confirmed vs potential, finds PII evidence
 - `lib/domains.ts`: sender → company (handles mailing services, personal senders, aliases)
 - `lib/risk.ts`: risk score (PII + policy + breaches)
@@ -66,6 +78,10 @@ If a feature doesn't serve one of those, it waits.
 - Australian English and dates (en-AU) in the UI. Australia first for legal wording
   (Privacy Act / APPs), with GDPR/CCPA variants.
 - Config via env vars (see `.env.example`); never hard-code keys or model names.
+- Build every redirect and callback URL with `appUrl()`, never from request headers or
+  hard-coded hosts. The Google redirect URI is `appUrl("/api/mailboxes/google/callback")`.
+- Never log raw error objects from Google or Supabase clients; they carry auth headers.
+  Log status and message only.
 - Keep the Claude model name in an env var (`ANTHROPIC_MODEL`); check Anthropic's docs for
   current model names rather than assuming.
 

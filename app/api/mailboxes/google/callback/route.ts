@@ -3,11 +3,11 @@ import { currentUser } from "@/lib/supabase/server";
 import { adminClient } from "@/lib/supabase/admin";
 import { exchangeCode } from "@/lib/google";
 import { encrypt, safeEqual } from "@/lib/crypto";
+import { appUrl } from "@/lib/config";
 
 export async function GET(req: NextRequest) {
-  const app = process.env.NEXT_PUBLIC_APP_URL!;
   const back = (q: string) => {
-    const res = NextResponse.redirect(new URL(`/dashboard?${q}`, app));
+    const res = NextResponse.redirect(appUrl(`/dashboard?${q}`));
     res.cookies.delete("g_oauth_state");
     return res;
   };
@@ -23,7 +23,15 @@ export async function GET(req: NextRequest) {
   }
 
   // Signing in to Google proves the person controls this inbox, so it counts as verified.
-  const { email, refreshToken } = await exchangeCode(code);
+  let email: string, refreshToken: string | null;
+  try {
+    ({ email, refreshToken } = await exchangeCode(code));
+  } catch (e: unknown) {
+    // Log only the status: Google client errors carry the request config (code, tokens).
+    const status = (e as { response?: { status?: number } })?.response?.status;
+    console.error("google connect failed", { status });
+    return back("connect=failed");
+  }
   if (!refreshToken) return back("connect=no_refresh_token");
 
   const db = adminClient();

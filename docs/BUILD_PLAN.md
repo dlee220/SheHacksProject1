@@ -1,17 +1,23 @@
 # Build plan
 
-Work through phases in order. Each phase ends with `npm run typecheck` and
-`npm run test:detect` passing, and a short note of what to test by hand.
+Work through phases in order. Each phase ends with `npm run typecheck`,
+`npm run test:detect` and `npm run build` passing, and a short note of what to test by
+hand on the Vercel production URL (we use Claude Code on the web; there is no localhost).
 
-## Phase 0 – Get the backend running (have not been run yet)
-- `npm install`, `npm run test:detect`, `npm run typecheck`.
-- Walk the user through Supabase setup (README §2) and Google Cloud setup (README §3)
-  one step at a time, waiting for confirmation at each step. Create `.env.local`.
-- Add a minimal `app/layout.tsx`, `app/page.tsx` and a magic-link `/login` page plus
-  `/auth/callback` route (Supabase `exchangeCodeForSession`) so sign-in works.
-- Add `middleware.ts` for Supabase session refresh (per @supabase/ssr docs).
-- Smoke test: sign in → connect demo Gmail → `POST /api/scan` → `GET /api/dashboard`
-  returns accounts. Fix anything that breaks.
+## Phase 0 – Get the backend running
+- [x] `npm install`, `npm run test:detect`, `npm run typecheck`, `npm run build`.
+- [x] Restore folder layout after the flat upload; upgrade Next.js to a patched 15.5.x
+  (15.1.6 has a middleware auth bypass and the RSC RCE; Vercel blocks it).
+- [x] `APP_NAME` placeholder in `lib/config.ts`; `appUrl()` builds every redirect from
+  `NEXT_PUBLIC_APP_URL`; Google redirect URI derived from it.
+- [x] `app/layout.tsx`, `app/page.tsx`, magic-link `/login` (server action →
+  `lib/auth.ts`), `/auth/callback` (`exchangeCodeForSession`, or `verifyOtp` for
+  `token_hash` links), `POST /auth/sign-out`.
+- [x] `middleware.ts` for Supabase session refresh (per @supabase/ssr docs); redirects
+  signed-out users away from `/dashboard`.
+- [x] Temporary `/dashboard` smoke-test page: connect Gmail, scan, check breaches, view JSON.
+- [ ] User: set up Vercel, Supabase, Google Cloud and env vars (README §1–5).
+- [ ] Smoke test on the production URL (README §6). Fix anything that breaks.
 
 **Done when:** a real scan of the demo inbox produces accounts in Supabase.
 
@@ -65,7 +71,7 @@ Screens (mobile, PWA manifest, bottom tabs):
 - Seed script for the demo user (pre-computed policies, one breach in demo mode).
 - "Coming in the app" screens: App Store/Play history import, SMS-verified accounts.
 - PWA icons, splash, Add to Home Screen.
-- Deploy to Vercel; add the Vercel callback URL in Google Cloud and Supabase.
+- Custom SMTP for Supabase auth emails (built-in sender is rate-limited).
 - Full dry run of the demo story (see README).
 
 ## Later (not for the prototype)

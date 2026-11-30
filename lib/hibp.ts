@@ -1,7 +1,9 @@
 import { getDomain } from "tldts";
+import { APP_NAME } from "./config";
 
 const BASE = "https://haveibeenpwned.com/api/v3";
-const UA = process.env.HIBP_USER_AGENT || "Footprint-Prototype";
+// HIBP requires a descriptive user agent; derived from the app name unless overridden.
+const UA = process.env.HIBP_USER_AGENT || `${APP_NAME.replace(/\s+/g, "-")}-Prototype`;
 
 export interface Breach {
   Name: string;
