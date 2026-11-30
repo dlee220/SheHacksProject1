@@ -1,6 +1,6 @@
-# Privacy Project (prototype)
+# Optaway (prototype)
 
-> Working name. The product name lives in one place, `APP_NAME` in `lib/config.ts`.
+> The product name lives in one place in code: `APP_NAME` in `lib/config.ts`.
 
 > **Where is my information stored online, and how do I delete it?**
 
@@ -51,7 +51,7 @@ Claude Code's cloud session can't reach your Supabase or Vercel dashboards and h
 secrets, so real sign-in, Gmail and scan testing happen on Vercel.
 
 ### Why one URL matters
-`NEXT_PUBLIC_APP_URL` (e.g. `https://privacy-project.vercel.app`) is used for **every**
+`NEXT_PUBLIC_APP_URL` (e.g. `https://your-app.vercel.app`) is used for **every**
 redirect: the magic-link return (`/auth/callback`), the Google OAuth redirect URI
 (`/api/mailboxes/google/callback`) and post-sign-in redirects. It must exactly match what
 you register in Supabase and Google Cloud. `NEXT_PUBLIC_*` values are baked in at build
@@ -67,7 +67,7 @@ Step-by-step, in this order (each step needs a value from the one before):
 ### 1. Vercel: get your URL
 1. vercel.com → Add New → Project → import this GitHub repo. Framework: Next.js (auto).
 2. Deploy once (it will build; pages will error until env vars are set).
-3. Note the production domain, e.g. `https://privacy-project.vercel.app`.
+3. Note the production domain, e.g. `https://your-app.vercel.app`.
    This is your **APP URL** below. No trailing slash.
 
 ### 2. Supabase
@@ -92,7 +92,7 @@ Step-by-step, in this order (each step needs a value from the one before):
 1. console.cloud.google.com → new project.
 2. APIs & Services → Library → **Gmail API** → Enable.
 3. Google Auth Platform (OAuth consent screen) → Get started → External.
-   App name: Privacy Project; support email: yours.
+   App name: Optaway; support email: yours.
 4. Data Access → Add scope `https://www.googleapis.com/auth/gmail.readonly`.
 5. Audience → leave **Testing**, add the demo Gmail address under **Test users**.
    Only test users can connect; that's fine for the prototype.

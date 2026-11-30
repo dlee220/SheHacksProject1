@@ -1,6 +1,7 @@
-# Privacy Project (working name)
+# Optaway
 
-The product has no final name. Never hard-code it: import `APP_NAME` from `lib/config.ts`.
+The product is called **Optaway**. Never hard-code the name in code: import `APP_NAME`
+from `lib/config.ts`.
 
 ## The problem we're solving
 **"Where is my information stored online, and how do I delete it?"**
