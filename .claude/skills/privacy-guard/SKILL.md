@@ -46,16 +46,27 @@ For each hit near user data: log an error message or a count, never the object.
 `console.error("scan failed", e)` is fine only if `e` can't contain email content;
 prefer `e.message`.
 
-### 3. Tokens stay encrypted and server-side
-- Refresh tokens are encrypted with `encrypt()` before storage and only live in
-  `mailbox_secrets`.
-- `mailbox_secrets` has RLS enabled and **no policies**. Never add one.
-- No API route returns a token, code hash or anything from `mailbox_secrets`.
-- Nothing from `mailbox_secrets` is imported into a client component.
+### 3. Gmail access is one-time; no tokens are stored
+- Google OAuth asks for `access_type: "online"` only. Never `offline`, never a refresh
+  token. If Google returns one anyway, it is revoked immediately (`exchangeCode`).
+- The access token lives **only** in the encrypted, httpOnly cookie from
+  `lib/gmail-access.ts` (`sealGmailAccess`), with path `/api/scan`, an expiry of up to
+  about an hour, and a binding to the signed-in user and mailbox. It is never written
+  to the database, returned in a response body, put in a URL, or logged.
+- `/api/scan` revokes the token with Google (`revokeToken`) and clears the cookie after
+  **every** scan, on success and on failure. Any other path that ends a connection
+  without scanning (e.g. a failed mailbox save in the callback) also revokes.
+- `mailbox_secrets` holds only verification-code hashes. It has RLS enabled and
+  **no policies**; never add one, and never add a token column to it or any table.
+- No API route returns a code hash or anything from `mailbox_secrets`, and nothing
+  from it is imported into a client component.
 
 ```bash
-grep -rn "mailbox_secrets" app lib
-grep -rnE "refresh_token|access_token|verify_code" app --include=*.tsx
+grep -rn "access_type" lib                         # must be "online" only
+grep -rnE "refresh_token|refreshToken" app lib     # only the revoke-if-returned guard
+grep -rnE "access_?[tT]oken" app lib | grep -viE "gmail-access|google\.ts|scan\.ts|api/scan|google/callback"  # expect no output
+grep -rn "mailbox_secrets" app lib supabase        # verify codes only, no token columns
+grep -rnE "revokeToken" app lib                    # scan route (success + failure) and callback
 ```
 
 ### 4. Breach lookups only for verified addresses
