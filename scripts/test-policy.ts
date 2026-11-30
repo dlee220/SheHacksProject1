@@ -51,9 +51,9 @@ check(contentHash("a  b\n\n\n c") === contentHash("a b\n\nc"), "hash ignores whi
 
 // ── robots.txt ─────────────────────────────────────────────────────────────
 const robots = `User-agent: *\nDisallow: /account\nAllow: /account/privacy\n\nUser-agent: BadBot\nDisallow: /`;
-check(robotsAllows(robots, "/privacy", "PrivacyProject-PolicyChecker"), "robots: allowed path");
-check(!robotsAllows(robots, "/account/settings", "PrivacyProject-PolicyChecker"), "robots: disallowed path");
-check(robotsAllows(robots, "/account/privacy", "PrivacyProject-PolicyChecker"), "robots: longer Allow beats Disallow");
+check(robotsAllows(robots, "/privacy", "Optaway-PolicyChecker"), "robots: allowed path");
+check(!robotsAllows(robots, "/account/settings", "Optaway-PolicyChecker"), "robots: disallowed path");
+check(robotsAllows(robots, "/account/privacy", "Optaway-PolicyChecker"), "robots: longer Allow beats Disallow");
 check(!robotsAllows(robots, "/privacy", "BadBot/1.0"), "robots: agent-specific group applies");
 check(robotsAllows("", "/anything", "x"), "robots: empty file allows");
 
@@ -78,6 +78,19 @@ check((ex.text.match(/delivery address/g) ?? []).length === 1, "nested blocks no
 check(!ex.text.includes("window.evil"), "scripts not included");
 check(looksLikePrivacyPolicy(html, "https://example.com/privacy"), "page recognised as a privacy policy");
 check(privacyLinks(html, "https://example.com/")[0] === "https://example.com/legal/privacy-notice", "privacy link found on page");
+
+// Accordion-style policy: many separate sections. Readability may keep just one; we must keep all.
+const accordion = `<html><head><title>Privacy Policy</title></head><body><nav>Shop Brands Sale</nav><main>` +
+  Array.from({ length: 8 }, (_, i) => `<section><h2>Part ${i + 1}</h2><div class="panel"><p>${"Policy sentence for part " + (i + 1) + ". ".repeat(1)}${"More detail about how we handle your information in this part. ".repeat(i === 3 ? 30 : 6)}</p></div></section>`).join("") +
+  `</main><footer>Copyright</footer></body></html>`;
+const acc = extractPolicyText(accordion, "https://example.com/privacy");
+check(acc.text.includes("## Part 1") && acc.text.includes("## Part 8"), "accordion: every section kept, not just the longest");
+check(!acc.text.includes("Shop Brands Sale") && !acc.text.includes("Copyright"), "accordion: nav and footer dropped");
+
+// Script-heavy app shell: script source must never be read as policy text.
+const shell = `<html><head><title>App</title><script>var supportsES2015=function(){return 1}</script></head><body><div id="root"><div>We collect your email address.</div></div><script>window.boot()</script><noscript>Enable JavaScript</noscript></body></html>`;
+const sh = extractPolicyText(shell, "https://example.com/privacy");
+check(sh.text.includes("We collect your email address.") && !/supportsES2015|window\.boot|Enable JavaScript/.test(sh.text), "script and noscript text never extracted");
 
 // ── Validation + merge (simulated Claude output for the invented policy) ───
 const blank: ChunkAnalysis = {
