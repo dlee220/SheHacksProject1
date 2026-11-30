@@ -31,16 +31,30 @@ export function validateChunk(c: ChunkAnalysis, source: string): { chunk: ChunkA
     deletion_method: c.deletion_method.answer === "not_stated" || ok(c.deletion_method.quote)
       ? c.deletion_method : { answer: "not_stated", quote: null },
     // A URL or email must be inside its quote or the policy text itself, not invented.
-    deletion_url: c.deletion_url.url && ok(c.deletion_url.quote) && urlInText(c.deletion_url.url, c.deletion_url.quote, source)
-      ? c.deletion_url : { url: null, quote: null },
+    deletion_url: (() => {
+      const url = cleanUrl(c.deletion_url.url);
+      return url && ok(c.deletion_url.quote) && urlInText(url, c.deletion_url.quote, source)
+        ? { url, quote: c.deletion_url.quote } : { url: null, quote: null };
+    })(),
     privacy_contact_email: c.privacy_contact_email.email && ok(c.privacy_contact_email.quote)
       && source.toLowerCase().includes(c.privacy_contact_email.email.toLowerCase())
       ? c.privacy_contact_email : { email: null, quote: null },
     governing_law: c.governing_law.law && ok(c.governing_law.quote) ? c.governing_law : { law: null, quote: null },
-    user_controls: c.user_controls.filter((u) => ok(u.quote))
-      .map((u) => (u.url && !urlInText(u.url, u.quote, source) ? { ...u, url: null } : u)),
+    user_controls: c.user_controls.filter((u) => ok(u.quote)).map((u) => {
+      const url = cleanUrl(u.url);
+      return { ...u, url: url && urlInText(url, u.quote, source) ? url : null };
+    }),
   };
   return { chunk: out, dropped };
+}
+
+/**
+ * Keep only a clean web link: the first http(s) URL in the value (pages sometimes leave
+ * markdown like "[site](https://…)" behind). Anything else becomes null.
+ */
+export function cleanUrl(raw: string | null): string | null {
+  const m = raw?.match(/https?:\/\/[^\s<>"'()[\]]+/i);
+  return m ? m[0].replace(/[.,;:]+$/, "") : null;
 }
 
 /** A URL counts only if the policy text mentions it (with or without https://www.). */

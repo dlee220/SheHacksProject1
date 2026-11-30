@@ -1,44 +1,143 @@
 {
-  "policy_last_updated": { "date": "2026-05-01", "quote": "This policy was last updated in May 2026." },
+  "policy_last_updated": {
+    "date": "2026-05-01",
+    "quote": "This policy was last updated in May 2026."
+  },
   "policy_region": "AU",
   "data_collected": [
-    { "type": "name", "quote": "identification information, including name, driver’s licence number or student identification number;" },
-    { "type": "government_id", "quote": "identification information, including name, driver’s licence number or student identification number;" },
-    { "type": "address", "quote": "contact details, including home/business addresses, email addresses and telephone numbers;" },
-    { "type": "email", "quote": "contact details, including home/business addresses, email addresses and telephone numbers;" },
-    { "type": "phone", "quote": "contact details, including home/business addresses, email addresses and telephone numbers;" },
-    { "type": "dob", "quote": "demographic information such as age/date of birth, household information, personal interests and gender;" },
-    { "type": "purchase_history", "quote": "details about your Kmart purchases and transaction history with us and your Kmart product and service preferences;" },
-    { "type": "browsing_activity", "quote": "browsing and marketing interactions (such as the products viewed or added to your shopping cart)" },
-    { "type": "device_identifiers", "quote": "This may include device-based identifiers, authentication events (e.g. time of login or failure)" },
-    { "type": "payment", "quote": "payment information where you have paid by credit card, debit card or “buy now pay later”" },
-    { "type": "financial", "quote": "and information about your credit history;" },
-    { "type": "biometrics", "quote": "facial images or data, including biometric information, generated from facial recognition software" },
-    { "type": "photos_media", "quote": "images from video surveillance, body cameras and other cameras used in and around our stores" },
-    { "type": "location", "quote": "browsing information and location data (where available)" },
-    { "type": "health", "quote": "proof of identity documents, relevant health related information, referee details and similar information." },
-    { "type": "other", "quote": "social media account names or tags (where you have engaged with us on a social media platforms);" }
+    {
+      "type": "name",
+      "quote": "identification information, including name, driver’s licence number or student identification number;"
+    },
+    {
+      "type": "government_id",
+      "quote": "identification information, including name, driver’s licence number or student identification number;"
+    },
+    {
+      "type": "address",
+      "quote": "contact details, including home/business addresses, email addresses and telephone numbers;"
+    },
+    {
+      "type": "email",
+      "quote": "contact details, including home/business addresses, email addresses and telephone numbers;"
+    },
+    {
+      "type": "phone",
+      "quote": "contact details, including home/business addresses, email addresses and telephone numbers;"
+    },
+    {
+      "type": "dob",
+      "quote": "demographic information such as age/date of birth, household information, personal interests and gender;"
+    },
+    {
+      "type": "purchase_history",
+      "quote": "details about your Kmart purchases and transaction history with us and your Kmart product and service preferences;"
+    },
+    {
+      "type": "browsing_activity",
+      "quote": "browsing and marketing interactions (such as the products viewed or added to your shopping cart)"
+    },
+    {
+      "type": "device_identifiers",
+      "quote": "This may include device-based identifiers, authentication events (e.g. time of login or failure)"
+    },
+    {
+      "type": "payment",
+      "quote": "payment information where you have paid by credit card, debit card or “buy now pay later”"
+    },
+    {
+      "type": "financial",
+      "quote": "and information about your credit history;"
+    },
+    {
+      "type": "biometrics",
+      "quote": "facial images or data, including biometric information, generated from facial recognition software"
+    },
+    {
+      "type": "photos_media",
+      "quote": "images from video surveillance, body cameras and other cameras used in and around our stores"
+    },
+    {
+      "type": "location",
+      "quote": "browsing information and location data (where available)"
+    },
+    {
+      "type": "health",
+      "quote": "proof of identity documents, relevant health related information, referee details and similar information."
+    },
+    {
+      "type": "other",
+      "quote": "social media account names or tags (where you have engaged with us on a social media platforms);"
+    }
   ],
-  "sells_data": { "answer": "not_stated", "quote": null },
-  "shares_for_ads": { "answer": "yes", "quote": "Kmart and those third parties may use this information for direct marketing and targeted advertising activities" },
+  "sells_data": {
+    "answer": "not_stated",
+    "quote": null
+  },
+  "shares_for_ads": {
+    "answer": "yes",
+    "quote": "Kmart and those third parties may use this information for direct marketing and targeted advertising activities"
+  },
   "data_stored_overseas": {
     "answer": "yes",
-    "countries": ["United States", "United Kingdom", "European countries", "China", "India", "Bangladesh", "Singapore", "Vietnam", "Hong Kong"],
+    "countries": [
+      "United States",
+      "United Kingdom",
+      "European countries",
+      "China",
+      "India",
+      "Bangladesh",
+      "Singapore",
+      "Vietnam",
+      "Hong Kong"
+    ],
     "quote": "Any offshore disclosures will be to entities located in the United States of America, the United Kingdom, European countries and the Asia Pacific region (including but not limited to China, India, Bangladesh, Singapore, Vietnam and Hong Kong)."
   },
   "retention_after_deletion": {
     "summary": "No fixed period stated; they may keep your data after you leave OnePass or Flybuys for any lawful purpose.",
     "quote": "We may retain personal information about our customers after they cease to be a OnePass member or accountholder (or after we have ceased to be a OnePass Participating Brand) for the uses set out in this Privacy Policy or any other lawful purpose."
   },
-  "deletion_method": { "answer": "not_stated", "quote": null },
-  "deletion_url": { "url": null, "quote": null },
-  "privacy_contact_email": { "email": "kmartprivacyofficer@Kmart.com.au", "quote": "Email: kmartprivacyofficer@Kmart.com.au" },
-  "governing_law": { "law": "Australian Privacy Act 1988 (Cth)", "quote": "This Policy describes how we comply with our obligations under the Australian Privacy Act 1988 (Cth)." },
+  "deletion_method": {
+    "answer": "not_stated",
+    "quote": null
+  },
+  "deletion_url": {
+    "url": null,
+    "quote": null
+  },
+  "privacy_contact_email": {
+    "email": "kmartprivacyofficer@Kmart.com.au",
+    "quote": "Email: kmartprivacyofficer@Kmart.com.au"
+  },
+  "governing_law": {
+    "law": "Australian Privacy Act 1988 (Cth)",
+    "quote": "This Policy describes how we comply with our obligations under the Australian Privacy Act 1988 (Cth)."
+  },
   "user_controls": [
-    { "control": "marketing_emails", "how": "Use the unsubscribe link or opt-out details in any Kmart marketing message to stop receiving them.", "url": null, "quote": "we will provide you with an opportunity to opt out of receiving such communications (e.g. using the unsubscribe link or opt out details provided in the direct marketing communication)" },
-    { "control": "ad_personalisation", "how": "Turn off Google ad personalisation in your Google ad settings.", "url": "www.google.com/settings/ads", "quote": "On how to opt out of Google Ads Personalization: www.google.com/settings/ads" },
-    { "control": "other", "how": "Install Google's opt-out tool to stop Google Analytics tracking you on Kmart's website.", "url": "https://tools.google.com/dlpage/gaoptout/", "quote": "On how to opt out of Google Analytics:https://tools.google.com/dlpage/gaoptout/" },
-    { "control": "other", "how": "Change your web browser's cookie settings to block some cookies (the site may not work as well).", "url": null, "quote": "You can change your cookies settings on your web browser to block some cookies but, if you do, our website or app may not work as well for you." }
+    {
+      "control": "marketing_emails",
+      "how": "Use the unsubscribe link or opt-out details in any Kmart marketing message to stop receiving them.",
+      "url": null,
+      "quote": "we will provide you with an opportunity to opt out of receiving such communications (e.g. using the unsubscribe link or opt out details provided in the direct marketing communication)"
+    },
+    {
+      "control": "ad_personalisation",
+      "how": "Turn off Google ad personalisation in your Google ad settings.",
+      "url": "https://www.google.com/settings/ads",
+      "quote": "On how to opt out of Google Ads Personalization: www.google.com/settings/ads"
+    },
+    {
+      "control": "other",
+      "how": "Install Google's opt-out tool to stop Google Analytics tracking you on Kmart's website.",
+      "url": "https://tools.google.com/dlpage/gaoptout/",
+      "quote": "On how to opt out of Google Analytics:https://tools.google.com/dlpage/gaoptout/"
+    },
+    {
+      "control": "other",
+      "how": "Change your web browser's cookie settings to block some cookies (the site may not work as well).",
+      "url": null,
+      "quote": "You can change your cookies settings on your web browser to block some cookies but, if you do, our website or app may not work as well for you."
+    }
   ],
   "notes": "Policy only offers access and correction by contacting the Privacy Officer; it doesn't mention deleting your account, and shares data across Wesfarmers brands, Flybuys and OnePass."
 }

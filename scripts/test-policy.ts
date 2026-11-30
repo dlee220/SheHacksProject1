@@ -158,6 +158,12 @@ const twoOthers = mergeChunks([{ ...blank, user_controls: [
 ] }, { ...blank, user_controls: [{ control: "other", how: "Change cookie settings.", url: null, quote: "You can change your cookie settings" }] }], "u", 0);
 check(twoOthers.user_controls.length === 2, "two different 'other' settings both kept; exact repeat merged");
 
+// ── Links are kept only as clean web addresses ─────────────────────────────
+import { cleanUrl } from "../lib/policy/merge";
+check(cleanUrl("[www.google.com/settings/ads](https://www.google.com/settings/ads)") === "https://www.google.com/settings/ads", "markdown link cleaned to its URL");
+check(cleanUrl("www.example.com/privacy") === null && cleanUrl(null) === null, "non-URL values become null");
+check(cleanUrl("https://example.com/delete.") === "https://example.com/delete", "trailing punctuation trimmed");
+
 // ── Risk wording never treats "not stated" as "no" ─────────────────────────
 const r1 = scoreRisk({ pii: [], policy: { status: "ok", deletion_method: "not_stated" } });
 check(r1.reasons.includes("Policy doesn't say how to delete your account") && !r1.reasons.includes("No self-serve account deletion"), "not_stated deletion has its own wording");
