@@ -1,9 +1,17 @@
 import { Resend } from "resend";
 import { adminClient } from "./supabase/admin";
 import { hashCode, safeEqual, sixDigitCode } from "./crypto";
+import { APP_NAME } from "./config";
 
 const MAX_ATTEMPTS = 5;
 const TTL_MINUTES = 15;
+
+/** VERIFY_FROM_EMAIL may be a bare address or "Name <address>"; a bare address gets APP_NAME. */
+function fromAddress(): string {
+  const raw = process.env.VERIFY_FROM_EMAIL?.trim();
+  if (!raw) throw new Error("VERIFY_FROM_EMAIL is not set");
+  return raw.includes("<") ? raw : `${APP_NAME} <${raw}>`;
+}
 
 /** Add an extra address (not scanned, used for breach monitoring) and email it a code. */
 export async function startEmailVerification(userId: string, rawEmail: string) {
@@ -26,10 +34,10 @@ export async function startEmailVerification(userId: string, rawEmail: string) {
   });
 
   await new Resend(process.env.RESEND_API_KEY).emails.send({
-    from: process.env.VERIFY_FROM_EMAIL!,
+    from: fromAddress(),
     to: email,
-    subject: `Your Footprint code: ${code}`,
-    text: `Your verification code is ${code}. It expires in ${TTL_MINUTES} minutes.\n\nIf you didn't ask to add this address to Footprint, ignore this email.`,
+    subject: `Your ${APP_NAME} code: ${code}`,
+    text: `Your verification code is ${code}. It expires in ${TTL_MINUTES} minutes.\n\nIf you didn't ask to add this address to ${APP_NAME}, ignore this email.`,
   });
 
   return { mailboxId: mailbox.id, alreadyVerified: false };

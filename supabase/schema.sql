@@ -1,4 +1,4 @@
--- Footprint prototype schema. Run in Supabase: SQL Editor -> New query -> Run.
+-- Privacy Project prototype schema. Run in Supabase: SQL Editor -> New query -> Run.
 -- All writes from the server use the service role key (bypasses RLS).
 -- Users can only read their own rows.
 

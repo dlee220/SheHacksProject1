@@ -10,8 +10,10 @@ export async function POST(req: NextRequest) {
   try {
     const { mailboxId } = await req.json();
     return NextResponse.json(await scanMailbox(user.id, String(mailboxId)));
-  } catch (e: any) {
-    console.error("scan failed", e);
-    return NextResponse.json({ error: e.message ?? "Scan failed" }, { status: 500 });
+  } catch (e: unknown) {
+    // Never log the error object: Google client errors include the request's auth headers.
+    const err = e as { message?: string; response?: { status?: number } };
+    console.error("scan failed", { status: err.response?.status, message: err.message });
+    return NextResponse.json({ error: err.message ?? "Scan failed" }, { status: 500 });
   }
 }
