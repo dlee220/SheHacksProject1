@@ -73,7 +73,7 @@ export function classifyMessage(m: MessageMeta): MessageKind {
   return m.listUnsubscribe ? "marketing" : "other";
 }
 
-const KIND_LABEL: Record<MessageKind, string> = {
+export const KIND_LABEL: Record<MessageKind, string> = {
   signup: "Welcome email", verify: "Verification email", password: "Password email",
   security: "Security alert", receipt: "Receipt or order email", shipping: "Shipping notice",
   policy_update: "Terms or privacy update", birthday: "Birthday email",

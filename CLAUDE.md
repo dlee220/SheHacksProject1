@@ -19,8 +19,9 @@ If a feature doesn't serve one of those, it waits.
   A React Native (Expo) app comes later, so keep business logic in `lib/`, not in components.
 - **Backend engine is written but has never been run against real services.**
   `npm run test:detect`, `npm run typecheck` and `npm run build` pass offline.
-  Phase 0 code (sign-in, callback, middleware, smoke-test page) is in; next step is
-  the user's smoke test on Vercel.
+  Real scans, policy analyses (pre-computed demo seed) and breach checks work on Vercel.
+  The Optaway UI (from the designer's prototype in `docs/design/prototype/`) is ported to
+  Next.js and wired to the real backend.
 - **Workflow: Claude Code on the web + Vercel. No localhost.** The cloud session has no
   secrets and can't reach Supabase, Google or the deployed app. Verify with typecheck,
   tests and `npm run build`; for UI, use Playwright screenshots with mocked data. The
@@ -28,7 +29,7 @@ If a feature doesn't serve one of those, it waits.
 - See `docs/BUILD_PLAN.md` for the task order and `docs/PROMPTS.md` for the phases.
 
 ## Stack
-- Next.js 15 (App Router) + TypeScript + Tailwind (to be added with the UI)
+- Next.js 15 (App Router) + TypeScript + plain CSS (`app/globals.css`, the designer's system; no Tailwind)
 - Supabase: Auth (magic link) + Postgres with RLS. Schema in `supabase/schema.sql`
 - Gmail API (`gmail.readonly`, OAuth app in Testing mode with test users)
 - Have I Been Pwned API v3
@@ -40,6 +41,8 @@ If a feature doesn't serve one of those, it waits.
 - `npm run typecheck`: must pass before finishing any task
 - `npm run test:detect`: offline detection tests; must pass before finishing any task
 - `npm run test:policy`: offline policy-pipeline tests; must pass before finishing any task
+- `npm run test:app`: offline tests for advice, alerts, policy wording; must pass before finishing any task
+- Screenshots with sample data: `OPTAWAY_PREVIEW=1 npm run dev` (works only under `next dev`; never in production)
 - `npm run build`: what Vercel runs; must pass before pushing (dummy `NEXT_PUBLIC_*` env is fine)
 - `npm run dev`: only if someone runs locally (we normally don't)
 
@@ -58,6 +61,13 @@ If a feature doesn't serve one of those, it waits.
 - `lib/crypto.ts`: AES-256-GCM token encryption, code hashing
 - `lib/policy/*`: privacy-policy pipeline (find → fetch → extract → chunk → Claude →
   validate quotes → merge → store). See the `policy-analysis` skill.
+- `lib/app-data.ts`: loads one user's accounts, policies, breaches, alerts for the screens (RLS client)
+- `lib/advice.ts`: keep/delete verdict, reasons with evidence, steps, deletion route (rules, not AI)
+- `lib/alerts.ts`: Radar alerts from breaches, policy changes and policy reviews
+- `lib/policy-view.ts`: policy analysis → plain-language points with quotes
+- `lib/categories.ts`: company categories and placeholder logo tiles
+- `app/(onboarding)/*`: welcome, login, connect, scan · `app/(main)/*`: footprint, accounts, radar, learn
+- `components/*`: UI ported from the prototype · `app/smoke`: old backend smoke-test page
 - `app/api/*`: route handlers (see README table)
 
 ## Hard rules (privacy product: these are non-negotiable)
@@ -94,16 +104,20 @@ If a feature doesn't serve one of those, it waits.
   current model names rather than assuming.
 
 ## UI and copy
-- Mobile-first at ~390px wide. Bottom tab bar: Accounts, Breaches, Requests, Settings.
+- **Design source of truth: the designer's prototype** in `docs/design/prototype/`
+  (blue-green frosted panels, Inter/system type, radar motif, light mode only by design).
+  Keep its look, layouts, navigation and journey; `app/globals.css` is its stylesheet with
+  marked additions. Don't redesign; extend with its existing classes.
+- Mobile-first, 520px max width. Bottom nav: Footprint, Accounts, Radar, Learn.
 - Plain words from the user's side: "Companies that have your address", not "PII findings".
-  Buttons say exactly what happens ("Request deletion", then the toast says "Deletion requested").
-- Every claim on screen shows its evidence ("Why we think this": the email label or the policy quote).
+  Buttons say exactly what happens.
+- Every claim on screen shows its evidence: the email label, the exact policy quote, or the
+  breach source. Never present "not stated" as "no".
 - Potential accounts say plainly: "We're not sure you have an account here" with
   "I have an account" / "Not mine".
-- Avoid a generic template look (identical rounded cards with soft grey shadows everywhere,
-  gradient washes, all-caps labels). Pick a deliberate palette and type pairing that fits
-  a calm, trustworthy privacy tool, and put the boldness in one place: the risk view.
-- Respect reduced motion, visible keyboard focus, AA contrast, light and dark mode.
+- The one bold element is the risk/advice view on the account page.
+- Logos are generic letter tiles, never brand artwork.
+- Respect reduced motion, visible keyboard focus and AA contrast.
 
 ## Demo constraints
 - Demo uses a dedicated demo Gmail account, never a team member's real inbox.

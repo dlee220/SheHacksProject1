@@ -1,51 +1,101 @@
-/* Placeholder styles for Phase 0. Phase 1 replaces these with the real design (Tailwind). */
-:root {
-  color-scheme: light dark;
-  --bg: #fbfaf7;
-  --fg: #1c1b19;
-  --muted: #5b5853;
-  --accent: #1f5f4a;
-  --accent-fg: #ffffff;
-  --error: #a3261b;
-  --line: #d9d5cc;
+/* Optaway design system: from docs/design/prototype/styles.css (designer's prototype), unchanged
+   except where marked ADDED below. Light mode only, by design. */
+:root{--navy:#203b58;--muted:#58758b;--blue:#247caa;--teal:#197e7f;--mint:#d5efe8;--ice:#dcecf8;--pearl:#f4f8fb}
+*{box-sizing:border-box}
+body{margin:0;background:#e8eff4;font:14px/1.55 Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:var(--navy)}
+#app{max-width:520px;margin:auto;min-height:100dvh;background:radial-gradient(ellipse at 0 40%,var(--mint),transparent 65%),radial-gradient(ellipse at 100% 10%,var(--ice),transparent 70%),var(--pearl);display:flex;flex-direction:column}
+header{display:flex;align-items:center;justify-content:space-between;padding:22px 24px 8px}
+.brand{display:flex;align-items:center;gap:8px;font-size:29px;letter-spacing:-1.7px;font-weight:750}
+.brand img{width:32px}
+main{padding:18px 24px 25px;flex:1}
+h1{font-size:30px;line-height:1.18;letter-spacing:-.9px;margin:9px 0 12px}
+h2{font-size:17px;margin:21px 0 10px}
+h3{font-size:14px;margin:0 0 5px}
+p{margin:5px 0 12px}
+.muted,small{color:var(--muted);font-size:12px}
+.eyebrow{font-size:10px;letter-spacing:1.5px;font-weight:650;color:#51798b;text-transform:uppercase}
+.panel{background:#ffffffdd;border:1px solid white;border-radius:19px;padding:15px;margin:10px 0;box-shadow:0 6px 18px #335d7910}
+.mint{background:#ddf1e9}
+.warm{background:#fff5e8}
+.row{display:flex;align-items:center;gap:11px}
+.grow{flex:1;min-width:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.metric b{font-size:32px;display:block}
+button,input,select{font:inherit}
+button{cursor:pointer;color:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.primary{background:linear-gradient(115deg,var(--blue),var(--teal));color:white;border:0;border-radius:13px;padding:14px 16px;width:100%;font-weight:650;margin:6px 0}
+.secondary{border:1px solid #dce8ef;background:#fff;border-radius:11px;padding:9px 12px;color:#246a91}
+.plain{background:none;border:0;text-align:left;padding:0}
+.link{background:none;border:0;color:#246e97;text-align:left;padding:6px 0;font-weight:600}
+a{color:#246e97}
+.account{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #e5edf0}
+.account:last-child{border:0}
+.logo{width:42px;height:42px;display:grid;place-items:center;border-radius:11px;color:white;font-weight:750;flex-shrink:0;font-size:15px}
+.tag{display:inline-block;padding:4px 9px;border-radius:20px;background:#e1f0f8;color:#266785;font-size:11px}
+.green{background:#dcefe7;color:#286e5b}
+.amber{background:#fff0db;color:#865319}
+.red{background:#fbe9e4;color:#a4493c}
+.tabs{display:flex;gap:7px;overflow:auto;margin:10px 0}
+.tabs button{white-space:nowrap;border:1px solid #dce8ef;border-radius:20px;background:white;padding:8px 12px;font-size:12px}
+.tabs .on{background:#d3ebe5;color:#216f76;font-weight:650}
+input:not([type=checkbox]),select{width:100%;padding:12px;border:1px solid #dce7ed;border-radius:12px;background:white;color:var(--navy);margin:6px 0}
+input[type=checkbox]{accent-color:var(--teal);width:18px;height:18px}
+.toggle{width:40px;height:23px;border:0;border-radius:20px;background:#cbd9e3;position:relative;flex-shrink:0}
+.toggle.on{background:var(--teal)}
+.toggle:after{content:'';position:absolute;top:3px;left:3px;width:17px;height:17px;background:white;border-radius:50%;transition:transform .2s}
+.toggle.on:after{transform:translateX(17px)}
+nav{display:flex;position:sticky;bottom:0;gap:4px;padding:7px;margin:0 16px 10px;background:#ffffffed;border:1px solid white;border-radius:19px;box-shadow:0 4px 18px #335d7915}
+nav button{flex:1;border:0;background:none;padding:10px 3px;border-radius:12px;font-size:11px}
+nav button.active{background:#d8eee8;color:#216f76;font-weight:650}
+nav svg{display:block;margin:0 auto 4px}
+.footer{text-align:center;font-size:10px;color:var(--muted);padding:8px}
+.radar{display:block;width:100%;max-width:255px;margin:12px auto}
+.sweep{transform-origin:130px 120px;animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #161714;
-    --fg: #ecebe6;
-    --muted: #a9a69e;
-    --accent: #7cc8a8;
-    --accent-fg: #0f1a15;
-    --error: #ff9b8f;
-    --line: #3a3b36;
-  }
+@media(prefers-reduced-motion:reduce){.sweep{animation:none}
+}
+.bar{height:7px;border-radius:20px;background:#d9e7ee;overflow:hidden;margin:12px 0}
+.bar div{height:100%;background:linear-gradient(90deg,#6bc9c6,var(--blue));transition:width .2s}
+.sectionicon{width:36px;height:36px;border-radius:10px;background:#e4f1f6;color:#297ca0;display:grid;place-items:center;flex-shrink:0}
+.back{border:0;background:white;border-radius:50%;width:34px;height:34px;font-size:21px}
+.full{width:100%}
+.divider{border-top:1px solid #dce8ed;margin:12px 0}
+.center{text-align:center}
+.error{color:#a4493c}
+@media(min-width:550px){#app{border-radius:24px;margin:16px auto;min-height:calc(100dvh - 32px);box-shadow:0 8px 40px #203b581a}
 }
 
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--fg);
-  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
-}
-.page { max-width: 420px; margin: 0 auto; padding: 32px 16px 48px; }
-.stack { display: grid; gap: 8px; }
-.muted { color: var(--muted); }
-.error { color: var(--error); }
 
-input, button { font: inherit; }
-input { padding: 10px 12px; border: 1px solid var(--line); border-radius: 6px; background: transparent; color: inherit; }
-button, .button {
-  display: inline-block; padding: 10px 14px; border: 0; border-radius: 6px;
-  background: var(--accent); color: var(--accent-fg); text-decoration: none; cursor: pointer;
-}
-button.secondary { background: transparent; color: var(--fg); border: 1px solid var(--line); }
-button:disabled { opacity: 0.6; cursor: progress; }
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-
-pre { overflow-x: auto; font-size: 13px; padding: 12px; border: 1px solid var(--line); border-radius: 6px; }
-ul.plain { list-style: none; padding: 0; display: grid; gap: 12px; }
-
-@media (prefers-reduced-motion: reduce) {
-  * { transition: none !important; animation: none !important; }
-}
+/* ── ADDED for the Next.js port ───────────────────────────────────────────── */
+/* Inputs at 16px so iOS Safari doesn't zoom on focus. */
+input:not([type=checkbox]),select{font-size:16px}
+/* Real links styled like the prototype's buttons. */
+a.primary,a.secondary,a.link,a.plain{text-decoration:none;display:block}
+a.primary{text-align:center}
+a.secondary{display:inline-block}
+a.plain{color:inherit}
+nav a{flex:1;border-radius:12px;padding:10px 3px;font-size:11px;text-align:center;color:inherit;text-decoration:none}
+nav a.active{background:#d8eee8;color:#216f76;font-weight:650}
+nav a svg{display:block;margin:0 auto 4px}
+header a.secondary{display:grid;place-items:center;position:relative}
+.badge{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;border-radius:9px;background:#a4493c;color:#fff;font-size:10px;font-weight:700;display:grid;place-items:center;padding:0 4px}
+/* "Why we think this": exact policy quotes. */
+.quote{border-left:3px solid #6bc9c6;background:#f3faf8;border-radius:0 10px 10px 0;padding:8px 11px;margin:8px 0;font-size:12.5px;color:#2c4a63;font-style:italic}
+.quote-label{font-size:10px;letter-spacing:1.2px;font-weight:650;color:#51798b;text-transform:uppercase;margin-top:10px}
+/* Scan progress when the duration isn't known. */
+.bar.indeterminate div{width:35%;animation:slide 1.4s ease-in-out infinite}
+@keyframes slide{0%{transform:translateX(-100%)}100%{transform:translateX(300%)}}
+@media(prefers-reduced-motion:reduce){.bar.indeterminate div{animation:none;width:100%;opacity:.5}}
+.notice{font-size:12px;color:#286e5b}
+.stepnum{width:22px;height:22px;border-radius:50%;background:#d3ebe5;color:#216f76;display:grid;place-items:center;font-size:11px;font-weight:700;flex-shrink:0}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tag + .tag{margin-left:4px}
+button:disabled{opacity:.6;cursor:progress}
+/* Smoke-test page (/smoke) */
+.page{padding:24px}
+.stack{display:grid;gap:8px}
+pre{overflow-x:auto;font-size:12px;padding:12px;border:1px solid #dce8ef;border-radius:12px;background:#fff}
+/* Link rows keep the prototype's row layout (a.plain above would otherwise make them blocks). */
+a.account{display:flex}

@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { currentUser } from "@/lib/supabase/server";
 import { APP_NAME, appUrl, safeNextPath } from "@/lib/config";
+import { Intro, Section } from "@/components/ui";
 import { LoginForm } from "./login-form";
 
 export const metadata = { title: `Sign in · ${APP_NAME}` };
@@ -14,16 +15,19 @@ export default async function LoginPage({
   if (await currentUser()) redirect(appUrl(safeNextPath(next)));
 
   return (
-    <main className="page">
-      <h1>{APP_NAME}</h1>
-      <p>Find out where your information is stored online, and how to delete it.</p>
-      <p className="muted">We never store your emails.</p>
+    <>
+      <Intro eyebrow="Get started" title="Sign in to continue.">
+        We&apos;ll email you a link. No password needed.
+      </Intro>
       {error === "link" && (
         <p role="alert" className="error">
-          That sign-in link didn't work. It may have expired or been opened in a different browser. Request a new one.
+          That sign-in link didn&apos;t work. It may have expired or been opened in a different browser. Request a new one.
         </p>
       )}
       <LoginForm next={next} />
-    </main>
+      <div className="panel mint">
+        <Section icon="shield" title="Your privacy comes first" desc="We never store your emails, and we never ask for your email password." />
+      </div>
+    </>
   );
 }

@@ -139,17 +139,20 @@ client, then `npm run dev`.
 
 | Route | What it does |
 |---|---|
-| `GET /login` | Magic-link sign-in page |
+| `/welcome`, `/login`, `/connect`, `/scan` | Onboarding: sign in, connect Gmail (or verify other addresses), one-time scan |
+| `/footprint`, `/accounts`, `/accounts/:id` (+ `/policy`, `/data`, `/guidance`, `/updates`) | Your companies, what they hold, policy summary with quotes, advice and how to delete |
+| `/radar`, `/radar/:key`, `/learn` | Breaches, policy changes and reviews; privacy basics |
 | `GET /auth/callback` | Magic-link return; creates the session |
 | `POST /auth/sign-out` | Sign out |
-| `GET /dashboard` | Temporary smoke-test page (connect, scan, view JSON) |
+| `GET /smoke` | Backend smoke-test page (raw JSON); `/dashboard` redirects to `/footprint` |
+| `POST /api/alerts/review` `{ key, reviewed }` | Mark a Radar alert reviewed |
 | `GET /api/mailboxes/google/start` | Connect a Gmail account (repeat to add more) |
 | `GET /api/mailboxes/google/callback` | OAuth return; puts the one-time access token in an encrypted cookie |
 | `POST /api/mailboxes/email` `{ email }` | Add another address and email it a code |
 | `POST /api/mailboxes/email/confirm` `{ mailboxId, code }` | Verify that address |
 | `POST /api/scan` `{ mailboxId }` | Scan a just-connected Gmail inbox once, then revoke access (409 + `reconnect: true` if access is missing or expired) |
 | `POST /api/breaches` | Check all verified addresses + breached companies |
-| `PATCH /api/accounts/:id` `{ answer: "mine" \| "not_mine" }` | User feedback on potential accounts |
+| `PATCH /api/accounts/:id` `{ answer?, decision?, monitored? }` | Mine / not mine, keep/later/delete plan, watch on Radar |
 | `POST /api/policies/analyse` `{ domain?, force? }` | Analyse privacy policies of the user's own companies (needs `ANTHROPIC_*`) |
 | `GET /api/dashboard` | Everything the dashboard needs, incl. `policies` |
 
@@ -210,7 +213,17 @@ Ready for later: Canva, Uber, Spotify, MECCA. Sephora blocks automated access an
 Instagram's reachable page is a summary, so their text was pasted from a browser
 (relevant sections kept verbatim for quote checking).
 
+## The Optaway UI
+Ported from the designer's prototype (`docs/design/prototype/`) to Next.js, keeping its
+design and journey, with simulated parts replaced by real data:
+Gmail connection and one-time scan, real accounts (confirmed / not sure), policy summaries
+with exact quotes, keep/delete advice (`lib/advice.ts`), Radar alerts from real breaches and
+policies (`lib/alerts.ts`), saved monitoring and decisions. Requires
+`supabase/migrations/003_account_preferences.sql`.
+Not built yet: push/email notifications, Terms of service summaries, Outlook, the
+deletion-request tracking flow (Phase 3).
+
 ## Next steps
-1. UI: connect mailboxes, scanning screen, dashboard, account detail (replaces `/dashboard`).
+1. UI polish from real use; PWA manifest and icons.
 2. Policy analysis: review real results, tune, keep/delete advice (see BUILD_PLAN Phase 2).
 3. Deletion requests: self-serve links + generated request emails + status tracking.
