@@ -18,11 +18,22 @@ temporary `/dashboard` smoke-test page. The UI, policy analysis and deletion req
 | Address type | How it's verified | Scanned? | Breach-monitored? |
 |---|---|---|---|
 | Sign-in email | Magic link (Supabase Auth) | Only if also connected via Google | Yes |
-| Any Gmail account | Signing in to Google proves ownership | Yes | Yes |
+| Any Gmail account | Signing in to Google proves ownership | Once per "Connect Gmail" | Yes |
 | Any other address | 6-digit code emailed to it | No | Yes |
 
 A user can link as many addresses as they like. Breach lookups only ever run on
 addresses the user has verified.
+
+### One-time Gmail access
+We read a Gmail inbox once, then let go:
+1. "Connect Gmail" asks Google for **online** access only: a token that lasts about an
+   hour, and no refresh token, so we can't come back later.
+2. The token is never written to the database. It's kept in an encrypted, httpOnly
+   cookie that the browser sends only to `/api/scan` (`lib/gmail-access.ts`).
+3. The scan uses it, then **revokes it with Google** and clears the cookie, whether the
+   scan succeeded or not.
+4. To scan again, connect again. (Google ends Testing-mode refresh tokens after 7 days
+   anyway, so ongoing access wasn't buying much.)
 
 ## How we work: Claude Code on the web + Vercel
 
@@ -113,7 +124,8 @@ for **Production** (and Preview if you want). Then Deployments → latest → Re
    browser** → you land on `/dashboard`.
 2. "Connect a Gmail account" → sign in as the demo test user → back on `/dashboard`
    with "Connected …".
-3. "Scan this inbox" → JSON with `messagesScanned`, `confirmed`, `potential`.
+3. "Scan this inbox" (within the hour) → JSON with `messagesScanned`, `confirmed`,
+   `potential` and `accessRevoked: true`. A second scan asks you to connect again.
 4. "Show dashboard data" → accounts with risk scores and evidence labels.
 5. Supabase → Table Editor → `accounts` has rows. Done.
 
@@ -132,10 +144,10 @@ client, then `npm run dev`.
 | `POST /auth/sign-out` | Sign out |
 | `GET /dashboard` | Temporary smoke-test page (connect, scan, view JSON) |
 | `GET /api/mailboxes/google/start` | Connect a Gmail account (repeat to add more) |
-| `GET /api/mailboxes/google/callback` | OAuth return; stores encrypted refresh token |
+| `GET /api/mailboxes/google/callback` | OAuth return; puts the one-time access token in an encrypted cookie |
 | `POST /api/mailboxes/email` `{ email }` | Add another address and email it a code |
 | `POST /api/mailboxes/email/confirm` `{ mailboxId, code }` | Verify that address |
-| `POST /api/scan` `{ mailboxId }` | Scan a connected Gmail inbox |
+| `POST /api/scan` `{ mailboxId }` | Scan a just-connected Gmail inbox once, then revoke access (409 + `reconnect: true` if access is missing or expired) |
 | `POST /api/breaches` | Check all verified addresses + breached companies |
 | `PATCH /api/accounts/:id` `{ answer: "mine" \| "not_mine" }` | User feedback on potential accounts |
 | `GET /api/dashboard` | Everything the dashboard needs |
@@ -159,7 +171,8 @@ client, then `npm run dev`.
 ## Privacy rules built in
 - Email bodies are fetched only for likely receipt/shipping/birthday/security emails,
   used in memory, and never stored. Only labels like "Shipping notice, 8 Mar 2025" are saved.
-- Refresh tokens are AES-256-GCM encrypted in a table no user can read.
+- No Gmail tokens are stored. One-time access tokens live only in an AES-256-GCM
+  encrypted cookie for up to an hour and are revoked right after the scan.
 - Breach lookups only run on verified addresses.
 
 ## Scan limits

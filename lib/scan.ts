@@ -1,6 +1,5 @@
 import { getDomain } from "tldts";
 import { adminClient } from "./supabase/admin";
-import { decrypt } from "./crypto";
 import { fetchMessages } from "./google";
 import { summariseAccounts, type PiiType } from "./detect";
 import { breachesForDomains, getAllBreaches } from "./hibp";
@@ -10,18 +9,17 @@ const POLICY_PII: Record<string, PiiType> = {
   name: "name", address: "address", dob: "dob", date_of_birth: "dob", phone: "phone", payment: "payment",
 };
 
-/** Scan one Gmail mailbox and store the account inventory. */
-export async function scanMailbox(userId: string, mailboxId: string) {
+/**
+ * Scan one Gmail mailbox and store the account inventory.
+ * accessToken is the one-time token from the user's encrypted cookie; the caller revokes it afterwards.
+ */
+export async function scanMailbox(userId: string, mailboxId: string, accessToken: string) {
   const db = adminClient();
 
   const { data: mailbox } = await db.from("mailboxes")
     .select("id, email, scan_enabled").eq("id", mailboxId).eq("user_id", userId).single();
   if (!mailbox) throw new Error("Mailbox not found");
   if (!mailbox.scan_enabled) throw new Error("This address is verified but not connected for scanning");
-
-  const { data: secret } = await db.from("mailbox_secrets")
-    .select("refresh_token_enc").eq("mailbox_id", mailboxId).single();
-  if (!secret?.refresh_token_enc) throw new Error("Mailbox needs reconnecting");
 
   const [{ data: profile }, { data: allMailboxes }] = await Promise.all([
     db.from("profiles").select("full_name").eq("user_id", userId).single(),
@@ -33,7 +31,7 @@ export async function scanMailbox(userId: string, mailboxId: string) {
     (allMailboxes ?? []).map((m) => getDomain(m.email.split("@")[1]) ?? "").filter(Boolean),
   );
 
-  const messages = await fetchMessages(decrypt(secret.refresh_token_enc), {
+  const messages = await fetchMessages(accessToken, {
     months: Number(process.env.SCAN_MONTHS ?? 36),
     max: Number(process.env.SCAN_MAX_MESSAGES ?? 1500),
   });

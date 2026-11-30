@@ -49,7 +49,8 @@ If a feature doesn't serve one of those, it waits.
 - `lib/domains.ts`: sender → company (handles mailing services, personal senders, aliases)
 - `lib/risk.ts`: risk score (PII + policy + breaches)
 - `lib/hibp.ts`: breach catalogue (free) and per-address lookups (paid key)
-- `lib/google.ts`: OAuth + message fetching
+- `lib/google.ts`: OAuth (one-time, online access), revoke, message fetching
+- `lib/gmail-access.ts`: seals/opens the one-time access token cookie
 - `lib/scan.ts`: orchestrates a scan and writes results
 - `lib/verify-email.ts`: 6-digit code verification for non-Gmail addresses
 - `lib/crypto.ts`: AES-256-GCM token encryption, code hashing
@@ -59,8 +60,11 @@ If a feature doesn't serve one of those, it waits.
 1. **Never store email bodies, snippets or subjects.** Only store derived labels like
    "Shipping notice, 8 Mar 2025". Bodies are used in memory during a scan, then dropped.
 2. **Never log email content or tokens**, including in `console.log` while debugging.
-3. **Refresh tokens stay encrypted** in `mailbox_secrets`, which has RLS on and no policies.
-   Never add a policy that exposes it; never return it from an API.
+3. **Gmail access is one-time.** Request `access_type: "online"` only (never offline or
+   refresh tokens). The access token lives only in the encrypted httpOnly cookie from
+   `lib/gmail-access.ts` (path `/api/scan`), is never written to the database or returned
+   from an API, and is revoked with Google after every scan. `mailbox_secrets` (RLS on,
+   no policies) holds only verification codes; never add a policy that exposes it.
 4. **Breach lookups only run on addresses with `verified_at` set.** Never let a user look up
    an address they haven't verified; that would make this a stalking tool.
 5. **No account enumeration.** Never probe third-party sign-up or password-reset forms to

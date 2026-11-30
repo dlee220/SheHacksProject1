@@ -13,10 +13,14 @@ export function oauthClient() {
   );
 }
 
+/**
+ * One-time access: "online" means Google issues only a short-lived access token
+ * (about an hour) and no refresh token, so we can never read the inbox again later.
+ */
 export function authUrl(state: string) {
   return oauthClient().generateAuthUrl({
-    access_type: "offline",   // we need a refresh token for re-scans
-    prompt: "consent",        // forces a refresh token even if previously granted
+    access_type: "online",
+    prompt: "select_account", // let the user pick the right Google account
     scope: SCOPES,
     state,
   });
@@ -25,15 +29,34 @@ export function authUrl(state: string) {
 export async function exchangeCode(code: string) {
   const client = oauthClient();
   const { tokens } = await client.getToken(code);
-  client.setCredentials(tokens);
+  if (!tokens.access_token) throw new Error("Google returned no access token");
+  // Defensive: we never ask for offline access, but if a refresh token ever comes back, kill it.
+  if (tokens.refresh_token) await revokeToken(tokens.refresh_token);
+  client.setCredentials({ access_token: tokens.access_token });
   const gmail = google.gmail({ version: "v1", auth: client });
   const profile = await gmail.users.getProfile({ userId: "me" });
-  return { email: profile.data.emailAddress!.toLowerCase(), refreshToken: tokens.refresh_token ?? null };
+  return {
+    email: profile.data.emailAddress!.toLowerCase(),
+    accessToken: tokens.access_token,
+    expiresAt: tokens.expiry_date ?? Date.now() + 55 * 60_000,
+  };
 }
 
-function gmailFor(refreshToken: string) {
+/** Tells Google to cancel our access now. Never throws; the token expires within the hour anyway. */
+export async function revokeToken(token: string): Promise<boolean> {
+  try {
+    await oauthClient().revokeToken(token);
+    return true;
+  } catch (e: unknown) {
+    const status = (e as { response?: { status?: number } })?.response?.status;
+    console.error("google revoke failed", { status }); // status only: errors carry the token
+    return false;
+  }
+}
+
+function gmailFor(accessToken: string) {
   const client = oauthClient();
-  client.setCredentials({ refresh_token: refreshToken });
+  client.setCredentials({ access_token: accessToken });
   return google.gmail({ version: "v1", auth: client });
 }
 
@@ -88,10 +111,10 @@ function extractText(part?: gmail_v1.Schema$MessagePart): string {
  * for detection and never stored.
  */
 export async function fetchMessages(
-  refreshToken: string,
+  accessToken: string,
   opts: { months: number; max: number; maxBodies?: number },
 ): Promise<MessageMeta[]> {
-  const gmail = gmailFor(refreshToken);
+  const gmail = gmailFor(accessToken);
 
   const ids: string[] = [];
   let pageToken: string | undefined;
