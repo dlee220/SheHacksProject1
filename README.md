@@ -154,9 +154,11 @@ client, then `npm run dev`.
 
 ## Detection rules (lib/detect.ts)
 
-- **Confirmed account**: welcome, verification, password, security alert, receipt,
-  shipping, terms/privacy update, or birthday emails.
-- **Potential account**: only marketing or one-off emails.
+- **Confirmed account**: welcome, verification (including "123456 is your … code" and
+  sign-in links), password, security alert, receipt/bill/statement/booking, shipping,
+  terms/privacy update, or birthday emails.
+- **Potential account**: only marketing or one-off emails. Newsletter welcomes and
+  abandoned-cart emails count as marketing.
 - **Personal info** (from email evidence):
   - Address: shipping notices, or explicit "delivery/billing address" text.
     A raw street-address regex is deliberately NOT used: it would match every
@@ -165,8 +167,14 @@ client, then `npm run dev`.
   - Phone: phone-verification or "ending in 42" phone mentions.
   - Payment: "Visa ending in 4242" style text.
   - Name: greetings using the user's first name.
-- Mailing services (SendGrid, Mailchimp, etc.) are attributed to the real company via Reply-To.
-- People (gmail.com, outlook.com, etc.) and the user's own domains are ignored.
+- Mailing services (SendGrid, Mailchimp, Shopify, etc.) are attributed to the real company via Reply-To.
+- Ignored: people (gmail.com, outlook.com, etc.), the user's own domains, sign-in relays
+  that send for other apps (Supabase, Auth0, Firebase), and the mailbox provider itself
+  (Google, for a Gmail inbox).
+- A re-scan removes rows that the current rules no longer count as companies, but never
+  rows the user confirmed or that have a deletion request.
+- `scripts/fixtures/emails.ts` holds ~50 invented sample emails with expected results.
+  When a real scan gets something wrong, add a case there (describe it; don't paste real email).
 
 ## Privacy rules built in
 - Email bodies are fetched only for likely receipt/shipping/birthday/security emails,

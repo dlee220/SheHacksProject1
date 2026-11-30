@@ -38,15 +38,33 @@ const ACCOUNT_KINDS: MessageKind[] = [
 /** Kinds worth fetching the full body for (to find addresses, card numbers, etc.). */
 export const BODY_WORTHY: MessageKind[] = ["receipt", "shipping", "birthday", "verify", "security"];
 
+// Order matters: the first match wins.
 const RULES: [MessageKind, RegExp][] = [
-  ["birthday", /\bhappy birthday\b|\bbirthday (treat|gift|reward|offer|surprise|discount)|\bit'?s your birthday\b/i],
-  ["password", /\b(reset|change|forgot|update)\w* (your )?password\b|\bpassword (reset|changed|updated)\b/i],
-  ["security", /\bnew (sign[- ]?in|login|device)\b|\bsigned in (from|on|to)\b|\bunusual (sign[- ]?in|activity)\b|\bsecurity (alert|notice)\b|\btwo[- ]factor\b|\b2fa\b/i],
-  ["verify", /\b(verify|confirm) (your )?(e-?mail|account|address|identity)\b|\bactivate your account\b|\bverification code\b|\bone[- ]time (pass)?code\b/i],
-  ["signup", /\bwelcome to\b|\bthanks? (you )?for (signing up|joining|registering|creating)\b|\byour (new )?account (has been|is) (created|ready|set up)\b|\bsuccessfully (registered|signed up)\b/i],
-  ["shipping", /\b(has |have )?(shipped|been dispatched)\b|\bout for delivery\b|\b(has been |was )delivered\b|\btracking (number|info|details)\b|\bon (its|the) way\b|\bshipping confirmation\b/i],
-  ["receipt", /\breceipt\b|\btax invoice\b|\binvoice\b|\border (confirmation|confirmed|#|no\.?|number)\b|\byour order\b|\bpayment (received|confirmation|successful)\b|\bsubscription (renewed|confirmed)\b/i],
-  ["policy_update", /\b(updates?|changes?) to (our|the) (terms|privacy)\b|\b(terms of (service|use)|privacy (policy|notice)) (update|change)/i],
+  // A welcome to a newsletter or mailing list is a subscription, not an account.
+  ["marketing", /\b(welcome to|thanks? for subscribing to|you'?re subscribed to|subscribed to) (the |our )?[\w'’ &.-]{0,30}(newsletter|mailing list|emails|digest)\b/i],
+  ["birthday", /\bhappy birthday\b|\bbirthday (treat|gift|reward|offer|surprise|discount|voucher)|\bit'?s your birthday\b/i],
+  ["password", /\b(reset|change|forgot|update)\w* (your )?([\w'’]+ )?password\b|\bpassword (reset|changed|updated)\b/i],
+  ["security", /\bnew (sign[- ]?in|login|device)\b|\b(new )?(device )?log[- ]?in (from|on|to|detected)\b|\bsigned in (from|on|to)\b|\bunusual (sign[- ]?in|activity)\b|\bsecurity (alert|notice)\b|\btwo[- ]factor\b|\b2fa\b/i],
+  ["verify", new RegExp([
+    String.raw`\b(verify|confirm) (your )?([\w'’]+ ){0,2}(e-?mail|account|address|identity|registration|sign[- ]?up|age)\b`,
+    String.raw`\bactivate your (\w+ )?account\b`,
+    String.raw`\b\d{4,8} is your\b[^.\n]{0,40}\bcode\b`,                    // "123456 is your Instagram code"
+    String.raw`\b(verification|confirmation|security|login|sign[- ]?in|one[- ]time) (pass)?code\b`,
+    String.raw`\byour (\w+ )?(sign[- ]?in|log[- ]?in|magic) link\b`,
+  ].join("|"), "i")],
+  ["signup", /\bwelcome to\b|\bwelcome aboard\b|\bthanks? (you )?for (signing up|joining|registering|creating)\b|\byour (new )?(\w+ )?account (has been|is) (created|ready|set up)\b|\bsuccessfully (registered|signed up)\b|\bfinish (setting up|creating) your\b|\bcomplete your (registration|sign[- ]?up|profile)\b/i],
+  // Strict: needs "your order/parcel/..." so marketing like "Summer is on its way" doesn't match.
+  ["shipping", /\byour (\w+ )?(order|parcel|package|item|delivery|sim|card)s?( from [\w'’&. -]{1,30}?)? (has |have |is |are )?(been )?(shipped|dispatched|delivered|on (its|the|their) way|out for delivery)\b|\bhas been (shipped|dispatched)\b|\bout for delivery\b|\btracking (number|info|details)\b|\bshipping confirmation\b|\bready (for|to) (pick[- ]?up|collect(ion)?)\b/i],
+  ["receipt", new RegExp([
+    String.raw`\breceipt\b|\btax invoice\b|\binvoice\b`,
+    String.raw`\border (confirmation|confirmed|#|no\.?|number)`,
+    String.raw`\byour (\w+ )?order (#|no\.?|number|confirmation|is confirmed|has been (placed|received|confirmed)|from|with|of)\b`,
+    String.raw`\bthanks? (you )?for (your (order|purchase)|ordering|shopping with us)\b`,
+    String.raw`\bpayment (received|confirmation|confirmed|successful)\b|\bsubscription (renewed|confirmed)\b`,
+    String.raw`\byour (\w+ )?bill (is ready|is available|for)\b|\byour (\w+ ){0,2}statement (is )?(ready|available)\b`,
+    String.raw`\b(booking|reservation) (is )?(confirmed|confirmation)\b`,
+  ].join("|"), "i")],
+  ["policy_update", /\b(updates?|changes?) to (our|the) (terms|privacy)\b|\b(terms of (service|use)|privacy (policy|notice)) (update|change)|\bupdat(e|ed|ing) (to )?our (terms|privacy)/i],
 ];
 
 export function classifyMessage(m: MessageMeta): MessageKind {
@@ -89,7 +107,9 @@ export function detectPii(
   if (PHONE_RE.test(text)) add("phone");
   if (CARD_RE.test(text)) add("payment");
   if (firstName && firstName.length >= 2) {
-    const greet = new RegExp(`\\b(hi|hello|hey|dear|thanks|welcome),?\\s+${escapeRe(firstName)}\\b`, "i");
+    // "Hi Jane", "Thanks for ordering, Jane", "Happy birthday, Jane!"
+    const n = escapeRe(firstName);
+    const greet = new RegExp(`\\b(hi|hello|hey|dear|thanks|welcome),?\\s+${n}\\b|,\\s+${n}\\s*([!.,?]|$)`, "im");
     if (greet.test(text)) add("name");
   }
   return out;
@@ -106,6 +126,7 @@ function iso(date?: string): string | null {
 /** Turn a pile of messages into one summary per company. */
 export function summariseAccounts(
   messages: MessageMeta[],
+  /** ownDomains: domains never shown as companies (the user's own domains, the mailbox provider). */
   opts: { firstName: string | null; ownDomains: Set<string> },
 ): AccountSummary[] {
   const byDomain = new Map<string, AccountSummary & { _names: Map<string, number> }>();

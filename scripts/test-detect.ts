@@ -53,3 +53,30 @@ check(by("linktr.ee").pii.some((p) => p.type === "phone"), "Linktree holds phone
 check(!accounts.some((a) => a.domain === "gmail.com"), "Personal senders ignored");
 check(!accounts.some((a) => a.domain === "alexsmith.dev"), "User's own domain ignored");
 check(!accounts.some((a) => a.domain === "sendgrid.net"), "ESP domain never shown as a company");
+
+// ── Realistic sample emails (scripts/fixtures/emails.ts) ──────────────────────
+import { CASES } from "./fixtures/emails";
+
+console.log("\nSample emails:");
+const gmailIgnore = new Set(["google.com"]); // what the scan passes for a Gmail mailbox
+let passed = 0;
+for (const c of CASES) {
+  const found = summariseAccounts(c.msgs.map((m, i) => ({ id: `${i}`, ...m })), { firstName: "Jane", ownDomains: gmailIgnore });
+  const e = c.expect;
+  const problems: string[] = [];
+  if (e.domain === null) {
+    if (found.length) problems.push(`expected nothing, got ${found.map((a) => a.domain).join(", ")}`);
+  } else {
+    const a = found.find((x) => x.domain === e.domain);
+    if (!a) problems.push(`expected ${e.domain}, got ${found.map((x) => x.domain).join(", ") || "nothing"}`);
+    else {
+      if (e.status && a.status !== e.status) problems.push(`status ${a.status}, expected ${e.status} (signals: ${a.signals.join(", ")})`);
+      if (e.companyName && a.companyName !== e.companyName) problems.push(`name "${a.companyName}", expected "${e.companyName}"`);
+      for (const t of e.pii ?? []) if (!a.pii.some((p) => p.type === t)) problems.push(`missing ${t}`);
+      for (const t of e.noPii ?? []) if (a.pii.some((p) => p.type === t)) problems.push(`unexpected ${t}`);
+    }
+  }
+  if (problems.length) { console.error(`FAIL: ${c.name}: ${problems.join("; ")}`); process.exitCode = 1; }
+  else passed++;
+}
+console.log(`${passed}/${CASES.length} sample emails detected correctly`);
