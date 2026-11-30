@@ -1,0 +1,36 @@
+{
+  "policy_last_updated": { "date": "2026-11-12", "quote": "Effective date: November 12, 2026" },
+  "policy_region": "global",
+  "data_collected": [
+    { "type": "name", "quote": "When you join our Services, we collect information like your name, email address, birthday, gender, country of residence, your interests, and preferred language." },
+    { "type": "email", "quote": "When you join our Services, we collect information like your name, email address, birthday, gender, country of residence, your interests, and preferred language." },
+    { "type": "dob", "quote": "When you join our Services, we collect information like your name, email address, birthday, gender, country of residence, your interests, and preferred language." },
+    { "type": "phone", "quote": "Depending on where you live, you may also have the option to provide your phone number" },
+    { "type": "location", "quote": "We use your IP address to infer your approximate location" },
+    { "type": "contacts", "quote": "If you previously chose to sync your contacts with your account, we will continue to process certain information about your contacts who are Pinterest users to help you find one another on our Services." },
+    { "type": "device_identifiers", "quote": "We collect information about the devices you use to access our Services, including the type of device, operating system, network service provider, settings, and unique device identifiers." },
+    { "type": "browsing_activity", "quote": "This log data includes, for example, your Internet Protocol (IP) address, activity on websites or apps you visit that incorporate our Services" },
+    { "type": "purchase_history", "quote": "we may receive information about your visits to an advertiser's site, or purchases you made from them" },
+    { "type": "photos_media", "quote": "We collect information when you save or upload Pins, photos, or other content" },
+    { "type": "messages", "quote": "where you send messages and interact with other users or features that are supported by generative artificial intelligence technology" },
+    { "type": "government_id", "quote": "This may include facial age estimation and matching your face against a government ID." },
+    { "type": "biometrics", "quote": "This may include facial age estimation and matching your face against a government ID." },
+    { "type": "other", "quote": "if you have a business account to add race and ethnicity information to your profile" }
+  ],
+  "sells_data": { "answer": "yes", "quote": "Some of these activities may be considered “targeted advertising” “sharing” or “selling” as those terms are defined under certain state privacy laws in the US." },
+  "shares_for_ads": { "answer": "yes", "quote": "We may also provide partners with information about you so that advertisers can show you ads on or off of Pinterest." },
+  "data_stored_overseas": { "answer": "yes", "countries": ["United States"], "quote": "By using our products or services, you authorize us to transfer and store your information outside your home country, including in the United States, for the purposes described in this policy." },
+  "retention_after_deletion": { "summary": "Some data is kept after your account is deleted for legal reasons, such as complaints and support tickets for two years; otherwise no fixed period is stated.", "quote": "In certain cases, we also keep your information for legal and regulatory reasons, including after your Pinterest account has been deleted." },
+  "deletion_method": { "answer": "self_serve", "quote": "Deletion/erasure: You can have your information deleted. In your settings, select “Delete your data and account” and follow the instructions." },
+  "deletion_url": { "url": null, "quote": null },
+  "privacy_contact_email": { "email": "privacy-support@pinterest.com", "quote": "If we deny your request to exercise your rights, you may have the right to appeal our decision by contacting us using privacy-support@pinterest.com." },
+  "governing_law": { "law": "GDPR", "quote": "For the purposes of the General Data Protection Regulation (“GDPR”), if you are a resident in the EEA, Switzerland, and the UK, Pinterest Europe Ltd. and Pinterest, Inc. are joint data controllers of your personal data." },
+  "user_controls": [
+    { "control": "ad_personalisation", "how": "Turn off ads based on your activity on other sites in your Privacy and Data Settings.", "url": null, "quote": "You may opt out at any time by following the instructions in your Privacy and Data Settings menu. Note that you will still see ads on our Services, but they will not be informed by offsite data." },
+    { "control": "data_sharing", "how": "Opt out of Pinterest using and disclosing your information for targeted ads in your Privacy and Data Settings.", "url": null, "quote": "You can opt out of Pinterest using and disclosing your information for these purposes. To do so, visit your Privacy and Data Settings." },
+    { "control": "marketing_emails", "how": "Unsubscribe from promotional emails at any time and turn off other notifications in your settings.", "url": null, "quote": "You can unsubscribe from our promotional emails at any time and decide to stop getting other notifications by updating your settings." },
+    { "control": "location", "how": "Turn precise location sharing on or off in your device's operating system settings.", "url": null, "quote": "You can opt in to (and out of) this in your device operating system settings." },
+    { "control": "other", "how": "Turn on Global Privacy Control in your browser and log in to Pinterest from it to link that opt-out to your account.", "url": null, "quote": "Please log into your Pinterest account from a web browser with the Global Privacy Control enabled to link that opt-out choice to your account." }
+  ],
+  "notes": "Global policy with extra sections for the EU/UK and US states; it says some ad activities may count as 'selling' under US state laws."
+}

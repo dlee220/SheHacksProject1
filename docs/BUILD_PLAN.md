@@ -42,19 +42,38 @@ Screens (mobile, PWA manifest, bottom tabs):
 7. **Requests:** placeholder until Phase 3.
 
 ## Phase 2 – Policy analysis
-- `lib/policy/find.ts`: find policy URL (try `/privacy`, `/privacy-policy`, `/legal/privacy`,
-  `/privacy-notice`, then the homepage footer link containing "privacy").
-- `lib/policy/extract.ts`: fetch + `@mozilla/readability` + `jsdom` → clean text.
-  Respect robots.txt, 1 request/sec per domain, cache by content hash.
-- `lib/policy/analyse.ts`: Claude API with a strict JSON schema:
-  `data_collected[]`, `sells_data`, `shares_for_ads`, `retention_after_deletion`,
-  `deletion_method` (self_serve | email | form | not_stated), `deletion_url`,
-  `privacy_contact_email`, `data_stored_overseas`, `governing_law`,
-  plus `evidence` = exact quote per field. Values `"not_stated"` when absent.
-  Chunk long policies, extract per chunk, merge.
-  Validate output (zod); reject answers whose quote isn't found in the source text.
-- `scripts/analyse-policies.ts`: pre-compute for a list of domains (for the demo).
-- Re-score risk after analysis. Show "Policy last checked" and "Policy changed since" flags.
+Design and rules: `.claude/skills/policy-analysis/`. Code: `lib/policy/`.
+- [x] `find.ts`: common paths (`/privacy`, `/privacy-policy`, `/legal/privacy`,
+  `/privacy-notice`, `/legal/privacy-policy`), then the homepage "privacy" link.
+- [x] `fetch.ts`: https + public hosts only (domains come from forgeable senders),
+  robots.txt, 1 request/sec per host, 15 s timeout, 3 MB cap.
+- [x] `extract.ts`: `jsdom` + `@mozilla/readability` → clean text with headings;
+  under 500 words → `needs_browser`. PDFs → `needs_browser` for now.
+- [x] `text.ts`: content hash (skip unchanged policies), chunking (~3,500 words),
+  quote matching, robots.txt rules.
+- [x] `analyse.ts` + `prompt.ts`: Claude via structured outputs (`ChunkAnalysisSchema`),
+  model from `ANTHROPIC_MODEL`, effort `medium`, `fallbacks: "default"`.
+  Additions agreed: `policy_last_updated`, `user_controls` ("what you can turn off").
+- [x] `merge.ts`: validate every quote per chunk (bad quote → `not_stated`), then merge
+  (yes > no > not_stated; most specific text wins).
+- [x] `index.ts`: orchestrates, stores in `policies`, re-scores the user's own accounts,
+  flags `policy_changed_at`. Re-check after 30 days (ok) / 7 days (not found, failed).
+- [x] `POST /api/policies/analyse` (user's own domains only) + "Analyse privacy policies"
+  button on `/dashboard`; analyses appear under `policies` in `GET /api/dashboard`.
+- [x] `npm run test:policy`: offline tests with invented policy text.
+- [ ] User: add `ANTHROPIC_API_KEY` + `ANTHROPIC_MODEL` in Vercel; run on 3 real
+  policies (Instagram, Pinterest + 1) and review the results before UI wiring.
+- [x] Demo pre-compute without API cost: policies fetched with the pipeline in a Claude
+  Code session, analysed by Claude there, verified with the app's validator, and
+  written to `supabase/seed/policies.sql` (`scripts/build-policy-seed.ts`).
+  Focus companies done: eBay, Instagram, Kmart, Pinterest, Sephora (Instagram and
+  Sephora from browser-pasted text: Sephora blocks automated access; Instagram's
+  reachable page is a summary).
+- [ ] Later: add Canva, Uber, Spotify, MECCA to the seed (analyses already in
+  `supabase/seed/analyses/`).
+- [ ] Keep / delete advice: fixed rules in `lib/advice.ts` with tests (Claude extracts
+  facts, rules decide), every reason linked to its evidence.
+- [ ] Later: headless browser for JS-only policies; PDF policies.
 
 ## Phase 3 – Deletion ("How do I delete it?")
 - Deletion route per account, best first:

@@ -1,0 +1,32 @@
+{
+  "policy_last_updated": { "date": "2026-05-01", "quote": "Last updated and effective date: 1 May 2026" },
+  "policy_region": "AU",
+  "data_collected": [
+    { "type": "name", "quote": "When you create an account, we collect your name, phone number, e-mail address and date of birth." },
+    { "type": "phone", "quote": "When you create an account, we collect your name, phone number, e-mail address and date of birth." },
+    { "type": "email", "quote": "When you create an account, we collect your name, phone number, e-mail address and date of birth." },
+    { "type": "dob", "quote": "When you create an account, we collect your name, phone number, e-mail address and date of birth." },
+    { "type": "address", "quote": "When you join the Beauty Pass Programme, we collect your name, your date of birth, phone number, e-mail address and mailing address." },
+    { "type": "payment", "quote": "When you add a Card On File to your account, we collect your payment information details, billing address, phone number, and postcode." },
+    { "type": "purchase_history", "quote": "When you use your Beauty Pass Programme, we collect information about your purchase history." },
+    { "type": "browsing_activity", "quote": "we collect certain information about how you use and navigate our Sites, such as which links you click on, which pages or content you view" },
+    { "type": "device_identifiers", "quote": "We also collect technical information about your device, operating systems, and web browser type." },
+    { "type": "location", "quote": "Geo-location technology refers to technologies that permit us to determine your Country/Region." },
+    { "type": "photos_media", "quote": "if you choose to submit additional information such as social media profiles and handles, photographs, and other content, we will collect such information as well." },
+    { "type": "other", "quote": "we collect your name, skin type/ concerns, eye colour, hair colour and type and other information which you provide in order to build your Beauty Profile" }
+  ],
+  "sells_data": { "answer": "not_stated", "quote": null },
+  "shares_for_ads": { "answer": "yes", "quote": "A third party may use technology to collect anonymised information about your use of the Site so that they can provide advertising about products and services tailored to your interest." },
+  "data_stored_overseas": { "answer": "yes", "countries": ["United States of America", "Singapore", "France", "United Kingdom", "China", "India", "Philippines", "Japan", "Hong Kong SAR & Macau SAR", "New Zealand"], "quote": "If your Personal Data is to be transferred out of Australia, we will take reasonable steps to ensure that the overseas recipient will not breach the Privacy Act 1988 (Cth) in relation to your Personal Data." },
+  "retention_after_deletion": { "summary": "No fixed period stated; destroyed or anonymised once it's no longer needed for the original purpose or for other legal or business reasons.", "quote": "We will also put in place measures such that your Personal Data in our possession or under our control is destroyed and/or anonymized as soon as it is reasonable to assume that" },
+  "deletion_method": { "answer": "email", "quote": "delete your account and associated personal data with us by submitting your written request to: dpo@sephora.sg" },
+  "deletion_url": { "url": null, "quote": null },
+  "privacy_contact_email": { "email": "dpo@sephora.sg", "quote": "please contact or send your request to our Data Protection Officer by email to dpo@sephora.sg" },
+  "governing_law": { "law": "Laws of New South Wales, Australia (Privacy Act 1988 for overseas transfers)", "quote": "This Privacy Policy shall be governed in accordance with the laws of New South Wales, Australia." },
+  "user_controls": [
+    { "control": "marketing_emails", "how": "Use the unsubscribe link in any marketing message, or email contact@sephora.com.au.", "url": null, "quote": "You may opt out of receiving marketing messages at any time through the ”unsubscribe” facility in the message" },
+    { "control": "location", "how": "Turn off location sharing for the Sephora app in your phone's settings.", "url": null, "quote": "You can always opt-out of sharing Country/Region data with the App by changing your device settings." },
+    { "control": "other", "how": "Set your browser to reject cookies (some site features may stop working).", "url": null, "quote": "Not all cookies collect Personal Data and you may configure your browser to reject cookies." }
+  ],
+  "notes": "Overseas recipients may be in more than 60 countries listed in the policy; the 10 shown are a selection."
+}

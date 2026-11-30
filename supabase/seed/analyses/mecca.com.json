@@ -1,0 +1,34 @@
+{
+  "policy_last_updated": { "date": "2026-09-15", "quote": "LAST UPDATED: 15th September 2026" },
+  "policy_region": "AU",
+  "data_collected": [
+    { "type": "name", "quote": "contact details, including your name, residential and delivery addresses, telephone numbers, email and other electronic addresses" },
+    { "type": "email", "quote": "contact details, including your name, residential and delivery addresses, telephone numbers, email and other electronic addresses" },
+    { "type": "phone", "quote": "contact details, including your name, residential and delivery addresses, telephone numbers, email and other electronic addresses" },
+    { "type": "address", "quote": "contact details, including your name, residential and delivery addresses, telephone numbers, email and other electronic addresses" },
+    { "type": "dob", "quote": "demographic details, including your age, date of birth, gender and personal interests" },
+    { "type": "payment", "quote": "payment information such as your credit or debit card details and other bank details" },
+    { "type": "government_id", "quote": "proof of identity information including your photo identification (such as drivers’ licence or passport)" },
+    { "type": "location", "quote": "location data (where enabled)" },
+    { "type": "health", "quote": "Some examples of sensitive information that we may collect include information regarding your medical history (including previous infections, diseases, reactions and conditions), medications, medical care, health related reactions and health related contraindications." },
+    { "type": "device_identifiers", "quote": "including your IP address, referring URL, browsing habits, cart items, clicked links, location data (where enabled), device type" },
+    { "type": "browsing_activity", "quote": "including your IP address, referring URL, browsing habits, cart items, clicked links, location data (where enabled), device type" },
+    { "type": "purchase_history", "quote": "information about the products and services you have purchased, ordered, obtained or inquired about (including through MECCA Beauty Loop)" },
+    { "type": "photos_media", "quote": "images, photographs, videos, footage and other content which may identify you" },
+    { "type": "other", "quote": "social media account names or tags" }
+  ],
+  "sells_data": { "answer": "not_stated", "quote": null },
+  "shares_for_ads": { "answer": "yes", "quote": "to promote and market our goods and services to you, including posting personalised content and advertisements online on our websites, apps, social media accounts and other online services" },
+  "data_stored_overseas": { "answer": "yes", "countries": ["Hong Kong", "Japan", "European Union", "United Kingdom", "Singapore", "United States"], "quote": "Some of the parties that MECCA discloses your personal information to may be located outside Australia, including third parties located in, Hong Kong, Japan, the European Union, the United Kingdom, Singapore and the United States of America." },
+  "retention_after_deletion": { "summary": "No fixed period stated; destroyed or de-identified once no longer needed, unless the law requires keeping it.", "quote": "When MECCA no longer requires your personal information, we will securely destroy or de-identify it, unless otherwise required or authorised by law to retain that personal information." },
+  "deletion_method": { "answer": "not_stated", "quote": null },
+  "deletion_url": { "url": null, "quote": null },
+  "privacy_contact_email": { "email": "privacyofficer@mecca.com.au", "quote": "please email MECCA’s Privacy Officer at privacyofficer@mecca.com.au" },
+  "governing_law": { "law": "Australian Privacy Act 1988", "quote": "This privacy policy describes how MECCA complies with its obligations under the Australian Privacy Act 1988 (Cth), the Australian Privacy Principles, the New Zealand Privacy Act 2020 (NZ) and the New Zealand Information Privacy Principles (the Privacy Acts)." },
+  "user_controls": [
+    { "control": "marketing_emails", "how": "Unsubscribe using the link in any marketing message, update your preferences in your Beauty Loop account, or contact Customer Care.", "url": null, "quote": "You can opt-out of these communications by contacting our Customer Care team, using the details provided in any marketing communication, or by updating your preferences in your Beauty Loop account." },
+    { "control": "other", "how": "Change your browser settings to refuse cookies or warn you before they are set.", "url": null, "quote": "Most internet browsers accept cookies by default, but you can adjust your internet browser settings to refuse cookies or warn you before accepting them." },
+    { "control": "ad_personalisation", "how": "Use Google's opt-outs for Google Analytics and Google Ads Personalisation, linked from the cookies section of the policy.", "url": null, "quote": "the available opt-outs for Google Analytics here and Google Ads Personalisation here." }
+  ],
+  "notes": "Group-wide policy covering MECCA entities in Australia and New Zealand; it does not describe how to delete your account."
+}

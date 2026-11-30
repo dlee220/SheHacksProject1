@@ -34,6 +34,29 @@ export function SmokeTest({ mailboxes }: { mailboxes: Mailbox[] }) {
     }
   }
 
+  /** Runs policy analysis in rounds (each round stops before Vercel's time limit) until done. */
+  async function analysePolicies() {
+    setBusy("policies");
+    const all: unknown[] = [];
+    const started = Date.now();
+    try {
+      for (let round = 1; round <= 10; round++) {
+        setOutput(`Analysing privacy policies… round ${round} (each policy takes about 30–90 seconds)`);
+        const res = await fetch("/api/policies/analyse", { method: "POST", headers: { "content-type": "application/json" }, body: "{}" });
+        const body = await res.json().catch(() => ({ error: `Non-JSON response (HTTP ${res.status})` }));
+        if (!res.ok) { setOutput(`Analyse privacy policies: HTTP ${res.status}\n\n${JSON.stringify(body, null, 2)}`); return; }
+        all.push(...body.results);
+        if (!body.remaining) break;
+      }
+      const secs = ((Date.now() - started) / 1000).toFixed(0);
+      setOutput(`Analyse privacy policies: done in ${secs}s\n\n${JSON.stringify(all, null, 2)}\n\nClick "Show dashboard data" to see the full analyses under "policies".`);
+    } catch (e) {
+      setOutput(`Analyse privacy policies failed: ${e instanceof Error ? e.message : String(e)}`);
+    } finally {
+      setBusy(null);
+    }
+  }
+
   const post = (body: object): RequestInit => ({
     method: "POST",
     headers: { "content-type": "application/json" },
@@ -66,6 +89,9 @@ export function SmokeTest({ mailboxes }: { mailboxes: Mailbox[] }) {
       <a className="button" href="/api/mailboxes/google/start">Connect a Gmail account</a>
       <button type="button" disabled={!!busy} onClick={() => call("Check breaches", "/api/breaches", { method: "POST" })}>
         Check breaches
+      </button>
+      <button type="button" disabled={!!busy} onClick={analysePolicies}>
+        Analyse privacy policies
       </button>
       <button type="button" className="secondary" disabled={!!busy} onClick={() => call("Dashboard data", "/api/dashboard")}>
         Show dashboard data

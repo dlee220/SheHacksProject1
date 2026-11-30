@@ -1,6 +1,6 @@
-# Privacy Project (prototype)
+# Optaway (prototype)
 
-> Working name. The product name lives in one place, `APP_NAME` in `lib/config.ts`.
+> The product name lives in one place in code: `APP_NAME` in `lib/config.ts`.
 
 > **Where is my information stored online, and how do I delete it?**
 
@@ -51,7 +51,7 @@ Claude Code's cloud session can't reach your Supabase or Vercel dashboards and h
 secrets, so real sign-in, Gmail and scan testing happen on Vercel.
 
 ### Why one URL matters
-`NEXT_PUBLIC_APP_URL` (e.g. `https://privacy-project.vercel.app`) is used for **every**
+`NEXT_PUBLIC_APP_URL` (e.g. `https://your-app.vercel.app`) is used for **every**
 redirect: the magic-link return (`/auth/callback`), the Google OAuth redirect URI
 (`/api/mailboxes/google/callback`) and post-sign-in redirects. It must exactly match what
 you register in Supabase and Google Cloud. `NEXT_PUBLIC_*` values are baked in at build
@@ -67,7 +67,7 @@ Step-by-step, in this order (each step needs a value from the one before):
 ### 1. Vercel: get your URL
 1. vercel.com → Add New → Project → import this GitHub repo. Framework: Next.js (auto).
 2. Deploy once (it will build; pages will error until env vars are set).
-3. Note the production domain, e.g. `https://privacy-project.vercel.app`.
+3. Note the production domain, e.g. `https://your-app.vercel.app`.
    This is your **APP URL** below. No trailing slash.
 
 ### 2. Supabase
@@ -92,7 +92,7 @@ Step-by-step, in this order (each step needs a value from the one before):
 1. console.cloud.google.com → new project.
 2. APIs & Services → Library → **Gmail API** → Enable.
 3. Google Auth Platform (OAuth consent screen) → Get started → External.
-   App name: Privacy Project; support email: yours.
+   App name: Optaway; support email: yours.
 4. Data Access → Add scope `https://www.googleapis.com/auth/gmail.readonly`.
 5. Audience → leave **Testing**, add the demo Gmail address under **Test users**.
    Only test users can connect; that's fine for the prototype.
@@ -150,7 +150,8 @@ client, then `npm run dev`.
 | `POST /api/scan` `{ mailboxId }` | Scan a just-connected Gmail inbox once, then revoke access (409 + `reconnect: true` if access is missing or expired) |
 | `POST /api/breaches` | Check all verified addresses + breached companies |
 | `PATCH /api/accounts/:id` `{ answer: "mine" \| "not_mine" }` | User feedback on potential accounts |
-| `GET /api/dashboard` | Everything the dashboard needs |
+| `POST /api/policies/analyse` `{ domain?, force? }` | Analyse privacy policies of the user's own companies (needs `ANTHROPIC_*`) |
+| `GET /api/dashboard` | Everything the dashboard needs, incl. `policies` |
 
 ## Detection rules (lib/detect.ts)
 
@@ -188,7 +189,28 @@ Defaults: last 36 months, up to 1,500 messages (`SCAN_MONTHS`, `SCAN_MAX_MESSAGE
 The scan route asks for up to 300 seconds; check your Vercel plan's function limit
 and lower `SCAN_MAX_MESSAGES` if it times out.
 
+## Privacy-policy analysis
+For each company, finds its privacy policy, has Claude extract facts (what they
+collect, selling, ads sharing, overseas storage, retention, how to delete, settings
+you can turn off), and **keeps an answer only if its exact quote is found in the
+policy**. Results are shared across users in `policies`, re-checked after 30 days, and
+re-analysed only when the policy text changes. Only public policy text goes to Claude.
+To test: set `ANTHROPIC_API_KEY` and `ANTHROPIC_MODEL` in Vercel, redeploy, then click
+**Analyse privacy policies** on `/dashboard` and **Show dashboard data**.
+Roughly US$0.07–0.30 per policy; set a spend limit in the Anthropic Console.
+
+### Demo: pre-computed policies (no API cost)
+`supabase/seed/policies.sql` holds analyses for the demo companies, made in a Claude
+Code session from each company's live policy, with every quote verified by the app's
+own validator. Load it once: Supabase → SQL Editor → New query → paste the file → Run.
+Then re-scan the demo inbox; risk scores pick the policies up automatically.
+Source analyses are in `supabase/seed/analyses/` (rebuild the SQL with
+`scripts/build-policy-seed.ts`). Included now: eBay, Instagram, Kmart, Pinterest, Sephora.
+Ready for later: Canva, Uber, Spotify, MECCA. Sephora blocks automated access and
+Instagram's reachable page is a summary, so their text was pasted from a browser
+(relevant sections kept verbatim for quote checking).
+
 ## Next steps
 1. UI: connect mailboxes, scanning screen, dashboard, account detail (replaces `/dashboard`).
-2. Policy analysis: fetch policies, analyse with Claude, store in `policies`.
+2. Policy analysis: review real results, tune, keep/delete advice (see BUILD_PLAN Phase 2).
 3. Deletion requests: self-serve links + generated request emails + status tracking.

@@ -1,0 +1,36 @@
+{
+  "policy_last_updated": { "date": "2026-07-23", "quote": "Effective from 23 July 2026" },
+  "policy_region": "global",
+  "data_collected": [
+    { "type": "email", "quote": "The information that you give us when you sign up for our Products and create a profile, such as your email address, phone number or age" },
+    { "type": "phone", "quote": "The information that you give us when you sign up for our Products and create a profile, such as your email address, phone number or age" },
+    { "type": "dob", "quote": "The information that you give us when you sign up for our Products and create a profile, such as your email address, phone number or age" },
+    { "type": "name", "quote": "Your public profile information (including your name, username and profile picture)" },
+    { "type": "payment", "quote": "Purchases or other transactions that you make, such as through Meta checkout experiences, including credit card information." },
+    { "type": "address", "quote": "Billing, delivery and contact details" },
+    { "type": "purchase_history", "quote": "Items you bought and how many" },
+    { "type": "location", "quote": "Some location-related information, even if location services is turned off in your device settings. This includes using IP addresses to estimate your general location." },
+    { "type": "device_identifiers", "quote": "Identifiers that tell your device apart from other users' devices, including Family device IDs." },
+    { "type": "browsing_activity", "quote": "Websites that you visit and cookie data, such as through Social plugins or the Meta pixel" },
+    { "type": "contacts", "quote": "We also collect your contacts' or connections' information, such as their name and email address or phone number, if you choose to upload or import it from a device" },
+    { "type": "messages", "quote": "Messages that you send and receive, including their content, subject to applicable law." },
+    { "type": "photos_media", "quote": "Information you've shared with us through device settings, such as GPS location, camera access, photos and related metadata" },
+    { "type": "health", "quote": "You might choose to provide information about your religious views, your sexual orientation, political views, health, racial or ethnic origin, philosophical beliefs or trade union membership." }
+  ],
+  "sells_data": { "answer": "no", "quote": "We don't sell any of your information to anyone and we never will." },
+  "shares_for_ads": { "answer": "yes", "quote": "We share information about you with marketing vendors[58]. For example, we share your device identifier or other identifiers with marketing vendors to help us serve you ads most relevant to your interests." },
+  "data_stored_overseas": { "answer": "yes", "countries": ["United States", "Ireland", "Denmark", "Sweden"], "quote": "Places we have infrastructure or data centres, including the United States, Ireland, Denmark and Sweden, amongst others" },
+  "retention_after_deletion": { "summary": "Deleted within about 90 days of starting account deletion, plus up to 90 more days to clear backups; some data can be kept longer for legal or safety reasons.", "quote": "it may take up to 90 days to delete your information after we begin the account deletion process or receive a content deletion request." },
+  "deletion_method": { "answer": "self_serve", "quote": "You also can delete your account or specific account information, if you want to" },
+  "deletion_url": { "url": null, "quote": null },
+  "privacy_contact_email": { "email": null, "quote": null },
+  "governing_law": { "law": null, "quote": null },
+  "user_controls": [
+    { "control": "ad_personalisation", "how": "In Instagram, open Accounts Centre > Ad preferences to change or opt out of personalised ads.", "url": null, "quote": "Visit your Ad preferences to opt out." },
+    { "control": "location", "how": "Turn off Location Services for Instagram in your phone's settings (Meta can still estimate your general area from your IP address).", "url": null, "quote": "We use location-related information that you allow us to receive if you turn on the Location Services device setting." },
+    { "control": "marketing_emails", "how": "Turn off marketing emails in your notification or communication settings.", "url": null, "quote": "Depending on your settings, we send marketing communications about Products that you might like" },
+    { "control": "data_sharing", "how": "Review and remove apps and websites connected to your Instagram account in Settings.", "url": null, "quote": "We encourage you to visit your apps and websites settings from time to time to review which apps and websites continue to have access to your information through Facebook Login or Instagram." },
+    { "control": "other", "how": "Stop search engines showing your profile in your privacy settings.", "url": null, "quote": "You can visit your privacy settings to control whether search engines can show your profile or public photos and videos in search results outside Meta." }
+  ],
+  "notes": "Meta-wide privacy policy covering Instagram, Facebook and Messenger. Contact is by post or online form only."
+}

@@ -1,8 +1,8 @@
 /**
- * App-wide constants. To rename the product, change APP_NAME here and nowhere else.
- * (Docs and the SQL comment say "Privacy Project" as plain text; update those by search.)
+ * App-wide constants. The product name lives here and nowhere else in code.
+ * (Docs and the SQL comment say "Optaway" as plain text; update those by search if it changes.)
  */
-export const APP_NAME = "Privacy Project";
+export const APP_NAME = "Optaway";
 
 /**
  * Absolute URL on this deployment, built from NEXT_PUBLIC_APP_URL

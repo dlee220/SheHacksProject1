@@ -1,6 +1,7 @@
-# Privacy Project (working name)
+# Optaway
 
-The product has no final name. Never hard-code it: import `APP_NAME` from `lib/config.ts`.
+The product is called **Optaway**. Never hard-code the name in code: import `APP_NAME`
+from `lib/config.ts`.
 
 ## The problem we're solving
 **"Where is my information stored online, and how do I delete it?"**
@@ -38,6 +39,7 @@ If a feature doesn't serve one of those, it waits.
 ## Commands
 - `npm run typecheck`: must pass before finishing any task
 - `npm run test:detect`: offline detection tests; must pass before finishing any task
+- `npm run test:policy`: offline policy-pipeline tests; must pass before finishing any task
 - `npm run build`: what Vercel runs; must pass before pushing (dummy `NEXT_PUBLIC_*` env is fine)
 - `npm run dev`: only if someone runs locally (we normally don't)
 
@@ -54,6 +56,8 @@ If a feature doesn't serve one of those, it waits.
 - `lib/scan.ts`: orchestrates a scan and writes results
 - `lib/verify-email.ts`: 6-digit code verification for non-Gmail addresses
 - `lib/crypto.ts`: AES-256-GCM token encryption, code hashing
+- `lib/policy/*`: privacy-policy pipeline (find → fetch → extract → chunk → Claude →
+  validate quotes → merge → store). See the `policy-analysis` skill.
 - `app/api/*`: route handlers (see README table)
 
 ## Hard rules (privacy product: these are non-negotiable)

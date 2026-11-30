@@ -1,12 +1,9 @@
 import type { PiiType } from "./detect";
+import type { PolicyAnalysis as FullPolicyAnalysis } from "./policy/types";
 
-export interface PolicyAnalysis {
-  data_collected?: string[];
-  sells_data?: "yes" | "no" | "not_stated";
-  shares_for_ads?: "yes" | "no" | "not_stated";
-  deletion_method?: "self_serve" | "email" | "form" | "not_stated";
-  data_stored_overseas?: "yes" | "no" | "not_stated";
-}
+/** The policy facts risk scoring uses (a subset of the stored analysis). */
+export type PolicyAnalysis = Partial<Pick<FullPolicyAnalysis,
+  "status" | "data_collected" | "sells_data" | "shares_for_ads" | "deletion_method" | "data_stored_overseas">>;
 
 export interface RiskInput {
   pii: PiiType[];
@@ -23,10 +20,16 @@ export function scoreRisk({ pii, policy, breaches }: RiskInput) {
 
   for (const t of new Set(pii)) score += PII_WEIGHT[t];
 
+  // Only a successfully analysed policy counts (not "policy_not_found" etc.).
+  if (policy && policy.status && policy.status !== "ok") policy = null;
+
   if (policy?.sells_data === "yes") { score += 20; reasons.push("Says it sells personal data"); }
   if (policy?.shares_for_ads === "yes") { score += 10; reasons.push("Shares data for advertising"); }
-  if (policy?.deletion_method && policy.deletion_method !== "self_serve") {
+  // "not_stated" is never presented as "no": it gets its own wording.
+  if (policy?.deletion_method === "email" || policy?.deletion_method === "form") {
     score += 5; reasons.push("No self-serve account deletion");
+  } else if (policy?.deletion_method === "not_stated") {
+    score += 5; reasons.push("Policy doesn't say how to delete your account");
   }
   if (policy?.data_stored_overseas === "yes") { score += 5; reasons.push("Stores data overseas"); }
 
