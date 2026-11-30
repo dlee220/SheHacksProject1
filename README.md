@@ -60,7 +60,13 @@ Step-by-step, in this order (each step needs a value from the one before):
    This is your **APP URL** below. No trailing slash.
 
 ### 2. Supabase
-1. supabase.com → New project. Pick the Sydney region (closest to Australian users).
+1. supabase.com → New project:
+   - Database password: "Generate a password" and save it in a password manager
+     (the app doesn't use it).
+   - Region: "Need a specific region?" → Sydney (closest to Australian users).
+   - Data access: keep **Enable Data API** on (the app needs it); untick **Grant API access
+     to new tables automatically** (the schema grants exactly what's needed); tick
+     **Enable RLS on new tables automatically**.
 2. SQL Editor → New query → paste all of `supabase/schema.sql` → Run.
 3. Authentication → Sign In / Providers → Email: enabled (magic links are on by default).
 4. Authentication → URL Configuration:
