@@ -3,6 +3,7 @@ import { adminClient } from "./supabase/admin";
 import { fetchMessages } from "./google";
 import { summariseAccounts, type PiiType } from "./detect";
 import { breachesForDomains, getAllBreaches } from "./hibp";
+import { isNonCompanyDomain, mailboxProviderDomains } from "./domains";
 import { scoreRisk, type PolicyAnalysis } from "./risk";
 
 const POLICY_PII: Record<string, PiiType> = {
@@ -26,10 +27,12 @@ export async function scanMailbox(userId: string, mailboxId: string, accessToken
     db.from("mailboxes").select("email").eq("user_id", userId),
   ]);
   const firstName = profile?.full_name?.trim().split(/\s+/)[0] ?? null;
-  // Don't treat the user's own custom domains (e.g. jane@janesmith.com) as companies.
-  const ownDomains = new Set(
-    (allMailboxes ?? []).map((m) => getDomain(m.email.split("@")[1]) ?? "").filter(Boolean),
-  );
+  // Never show as companies: the user's own custom domains (e.g. jane@janesmith.com)
+  // and the mailbox provider itself (Google, for a Gmail inbox).
+  const ownDomains = new Set([
+    ...(allMailboxes ?? []).map((m) => getDomain(m.email.split("@")[1]) ?? "").filter(Boolean),
+    ...mailboxProviderDomains(mailbox.email),
+  ]);
 
   const messages = await fetchMessages(accessToken, {
     months: Number(process.env.SCAN_MONTHS ?? 36),
@@ -40,7 +43,8 @@ export async function scanMailbox(userId: string, mailboxId: string, accessToken
 
   const domains = summaries.map((s) => s.domain);
   const [{ data: existing }, { data: policies }, breachMap] = await Promise.all([
-    db.from("accounts").select("domain, status, user_confirmed").eq("mailbox_id", mailboxId),
+    db.from("accounts").select("id, domain, status, user_confirmed, deletion_requests(id)")
+      .eq("mailbox_id", mailboxId).eq("user_id", userId),
     db.from("policies").select("domain, analysis").in("domain", domains.length ? domains : ["-"]),
     getAllBreaches().then((all) => breachesForDomains(all, domains)).catch(() => new Map()),
   ]);
@@ -73,6 +77,15 @@ export async function scanMailbox(userId: string, mailboxId: string, accessToken
     if (findings.length) {
       await db.from("pii_findings").upsert(findings, { onConflict: "account_id,type,source" });
     }
+  }
+
+  // Remove rows that today's rules no longer count as companies (e.g. a sign-in relay or the
+  // mailbox provider found by an older version). Never touch rows the user confirmed or that
+  // have a deletion request, and keep companies that just weren't in this scan's date window.
+  const stale = (existing ?? []).filter((e) =>
+    isNonCompanyDomain(e.domain, ownDomains) && !e.user_confirmed && !(e.deletion_requests?.length));
+  if (stale.length) {
+    await db.from("accounts").delete().eq("user_id", userId).in("id", stale.map((e) => e.id));
   }
 
   await db.from("mailboxes").update({ last_scan_at: new Date().toISOString() }).eq("id", mailboxId);
