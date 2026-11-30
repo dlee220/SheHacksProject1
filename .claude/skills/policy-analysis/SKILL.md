@@ -51,10 +51,17 @@ Split on headings into chunks of roughly 3,000–4,000 words, never mid-sentence
 Analyse each chunk with the same prompt, then merge.
 
 ### 5. Analyse
+- Code: `lib/policy/analyse.ts` (call), `lib/policy/prompt.ts` (system prompt),
+  `lib/policy/types.ts` (`ChunkAnalysisSchema`).
 - Model name from `ANTHROPIC_MODEL` (never hard-coded).
-- Temperature 0. Ask for JSON only, using the schema in `references/schema.md`
-  and the prompt in `references/prompt.md`.
-- Strip code fences before parsing; validate with zod.
+- **Structured outputs** (`client.beta.messages.parse` + `betaZodOutputFormat`) enforce
+  the JSON shape, so there are no code fences to strip. Each answer carries its own
+  quote (`{ answer, quote }`) so it can be validated before merging.
+- **Don't set `temperature`**: current Claude models reject sampling parameters with
+  a 400. Use `output_config.effort` (`medium`) instead.
+- `fallbacks: "default"` (beta `server-side-fallback-2026-07-01`) re-runs a declined
+  request on Anthropic's recommended fallback model. Check `stop_reason` for `refusal`
+  before using the output.
 
 ### 6. Merge chunk results
 - `data_collected`: union of all chunks, each item keeping its own quote.
@@ -66,6 +73,8 @@ Analyse each chunk with the same prompt, then merge.
   answer; prefer one with a concrete number, address or URL.
 
 ### 7. Validate every quote
+Code: `lib/policy/merge.ts` (`validateChunk` runs per chunk, before merging, so a
+bad quote in one chunk can't knock out a good answer from another).
 For each answer with a quote, check the quote appears in the policy text after
 normalising whitespace, quote marks and case. If it doesn't, set that field to
 `"not_stated"` and drop the quote. **Never show the user a quote that isn't in the
@@ -73,9 +82,15 @@ source.** Log the count of dropped quotes (not the text) so prompts can be impro
 
 ### 8. Store and re-score
 Upsert into `policies` (domain, url, content_hash, analysis, fetched_at), then
-recompute `risk_score` / `risk_level` for every account with that domain
-(`lib/risk.ts`), and upsert `pii_findings` rows with `source = 'policy'` for
-collected types that map to name, address, dob, phone or payment.
+recompute `risk_score` / `risk_level` for **the signed-in user's** accounts with that
+domain (`lib/risk.ts`), and upsert their `pii_findings` rows with `source = 'policy'`
+for collected types that map to name, address, dob, phone or payment. Other users'
+accounts are re-scored on their next scan (which reads `policies`): hard rule 6 says
+service-role queries must filter by the signed-in user's id.
+
+Entry points: `analyseDomainForUser()` in `lib/policy/index.ts`, called by
+`POST /api/policies/analyse` (only domains from the user's own accounts).
+Offline tests: `npm run test:policy`.
 
 ## How to interpret policies
 
@@ -112,6 +127,8 @@ Each field becomes one plain sentence with the quote one tap away:
 
 | Field | Example line |
 |---|---|
+| user_controls item | "You can turn off personalised ads: Settings > Privacy." (+ link) |
+| policy_last_updated | "Policy last updated March 2025." |
 | sells_data = yes | "Says it sells your personal information." |
 | sells_data = no | "Says it doesn't sell your personal information." |
 | shares_for_ads = yes | "Shares your data with advertisers." |

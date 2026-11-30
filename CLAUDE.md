@@ -38,6 +38,7 @@ If a feature doesn't serve one of those, it waits.
 ## Commands
 - `npm run typecheck`: must pass before finishing any task
 - `npm run test:detect`: offline detection tests; must pass before finishing any task
+- `npm run test:policy`: offline policy-pipeline tests; must pass before finishing any task
 - `npm run build`: what Vercel runs; must pass before pushing (dummy `NEXT_PUBLIC_*` env is fine)
 - `npm run dev`: only if someone runs locally (we normally don't)
 
@@ -54,6 +55,8 @@ If a feature doesn't serve one of those, it waits.
 - `lib/scan.ts`: orchestrates a scan and writes results
 - `lib/verify-email.ts`: 6-digit code verification for non-Gmail addresses
 - `lib/crypto.ts`: AES-256-GCM token encryption, code hashing
+- `lib/policy/*`: privacy-policy pipeline (find → fetch → extract → chunk → Claude →
+  validate quotes → merge → store). See the `policy-analysis` skill.
 - `app/api/*`: route handlers (see README table)
 
 ## Hard rules (privacy product: these are non-negotiable)

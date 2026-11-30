@@ -150,7 +150,8 @@ client, then `npm run dev`.
 | `POST /api/scan` `{ mailboxId }` | Scan a just-connected Gmail inbox once, then revoke access (409 + `reconnect: true` if access is missing or expired) |
 | `POST /api/breaches` | Check all verified addresses + breached companies |
 | `PATCH /api/accounts/:id` `{ answer: "mine" \| "not_mine" }` | User feedback on potential accounts |
-| `GET /api/dashboard` | Everything the dashboard needs |
+| `POST /api/policies/analyse` `{ domain?, force? }` | Analyse privacy policies of the user's own companies (needs `ANTHROPIC_*`) |
+| `GET /api/dashboard` | Everything the dashboard needs, incl. `policies` |
 
 ## Detection rules (lib/detect.ts)
 
@@ -188,7 +189,17 @@ Defaults: last 36 months, up to 1,500 messages (`SCAN_MONTHS`, `SCAN_MAX_MESSAGE
 The scan route asks for up to 300 seconds; check your Vercel plan's function limit
 and lower `SCAN_MAX_MESSAGES` if it times out.
 
+## Privacy-policy analysis
+For each company, finds its privacy policy, has Claude extract facts (what they
+collect, selling, ads sharing, overseas storage, retention, how to delete, settings
+you can turn off), and **keeps an answer only if its exact quote is found in the
+policy**. Results are shared across users in `policies`, re-checked after 30 days, and
+re-analysed only when the policy text changes. Only public policy text goes to Claude.
+To test: set `ANTHROPIC_API_KEY` and `ANTHROPIC_MODEL` in Vercel, redeploy, then click
+**Analyse privacy policies** on `/dashboard` and **Show dashboard data**.
+Roughly US$0.07–0.30 per policy; set a spend limit in the Anthropic Console.
+
 ## Next steps
 1. UI: connect mailboxes, scanning screen, dashboard, account detail (replaces `/dashboard`).
-2. Policy analysis: fetch policies, analyse with Claude, store in `policies`.
+2. Policy analysis: review real results, tune, keep/delete advice (see BUILD_PLAN Phase 2).
 3. Deletion requests: self-serve links + generated request emails + status tracking.

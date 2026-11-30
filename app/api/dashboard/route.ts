@@ -16,6 +16,10 @@ export async function GET() {
   ]);
 
   const acc = accounts.data ?? [];
+  // Shared policy analyses for the user's companies (public data; RLS allows signed-in reads).
+  const domains = [...new Set(acc.map((a: any) => a.domain as string))];
+  const { data: policies } = await supabase.from("policies")
+    .select("domain, url, analysis, fetched_at").in("domain", domains.length ? domains : ["-"]);
   const holds = (t: string) => acc.filter((a: any) => a.pii_findings?.some((p: any) => p.type === t && p.source === "email")).length;
 
   return NextResponse.json({
@@ -31,5 +35,6 @@ export async function GET() {
     accounts: acc,
     breaches: breaches.data ?? [],
     deletionRequests: requests.data ?? [],
+    policies: policies ?? [],
   });
 }

@@ -5,10 +5,8 @@ import { summariseAccounts, type PiiType } from "./detect";
 import { breachesForDomains, getAllBreaches } from "./hibp";
 import { isNonCompanyDomain, mailboxProviderDomains } from "./domains";
 import { scoreRisk, type PolicyAnalysis } from "./risk";
+import { policyPiiTypes, POLICY_PII_EVIDENCE } from "./policy/types";
 
-const POLICY_PII: Record<string, PiiType> = {
-  name: "name", address: "address", dob: "dob", date_of_birth: "dob", phone: "phone", payment: "payment",
-};
 
 /**
  * Scan one Gmail mailbox and store the account inventory.
@@ -58,7 +56,7 @@ export async function scanMailbox(userId: string, mailboxId: string, accessToken
       : before?.user_confirmed ? "confirmed" : s.status;
 
     const policy = policyBy.get(s.domain) ?? null;
-    const policyPii = (policy?.data_collected ?? []).map((d) => POLICY_PII[d]).filter(Boolean) as PiiType[];
+    const policyPii: PiiType[] = policy?.status === "ok" ? policyPiiTypes(policy) : [];
     const breaches = (breachMap.get(s.domain) ?? []).map((b: { DataClasses: string[] }) => ({ dataClasses: b.DataClasses }));
     const risk = scoreRisk({ pii: s.pii.map((p) => p.type), policy, breaches });
 
@@ -72,7 +70,7 @@ export async function scanMailbox(userId: string, mailboxId: string, accessToken
 
     const findings = [
       ...s.pii.map((p) => ({ type: p.type, source: "email", evidence: p.evidence, seen_at: p.seenAt })),
-      ...policyPii.map((t) => ({ type: t, source: "policy", evidence: "Listed in their privacy policy", seen_at: null })),
+      ...policyPii.map((t) => ({ type: t, source: "policy", evidence: POLICY_PII_EVIDENCE, seen_at: null })),
     ].map((f) => ({ ...f, user_id: userId, account_id: acc.id }));
     if (findings.length) {
       await db.from("pii_findings").upsert(findings, { onConflict: "account_id,type,source" });

@@ -1,5 +1,9 @@
 # Analysis prompt
 
+> The live prompt is `lib/policy/prompt.ts` (with the interpretation rules from SKILL.md
+> and the `user_controls` rule added). The output shape is enforced by structured
+> outputs, so the schema isn't pasted into the prompt. Keep this file and that one in sync.
+
 Use as the system prompt. Send one chunk of policy text per request, wrapped in
 `<policy>` tags, with the company domain and chunk number.
 

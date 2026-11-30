@@ -8,7 +8,8 @@ policy text.
 {
   "status": "ok",
   "policy_url": "https://example.com/privacy",
-  "policy_region": "AU | global | US | other",
+  "policy_region": "AU | global | US | other | not_stated",
+  "policy_last_updated": "2025-03-01 (date the policy states), or null",
   "data_collected": [
     { "type": "address", "quote": "..." }
   ],
@@ -21,6 +22,10 @@ policy text.
   "data_stored_overseas": "yes | no | not_stated",
   "overseas_countries": ["United States"],
   "governing_law": "e.g. Australian Privacy Act 1988, GDPR, CCPA, or \"not_stated\"",
+  "user_controls": [
+    { "control": "ad_personalisation | marketing_emails | data_sharing | location | other",
+      "how": "one plain sentence", "url": "https://... or null", "quote": "..." }
+  ],
   "evidence": {
     "sells_data": "exact quote",
     "shares_for_ads": "exact quote",
@@ -29,11 +34,19 @@ policy text.
     "deletion_url": "exact quote containing or describing the URL",
     "privacy_contact_email": "exact quote containing the email",
     "data_stored_overseas": "exact quote",
-    "governing_law": "exact quote"
+    "governing_law": "exact quote",
+    "policy_last_updated": "exact quote"
   },
-  "notes": "anything a reader should know, e.g. 'Group-wide policy covering 12 brands'"
+  "notes": "anything a reader should know, e.g. 'Group-wide policy covering 12 brands'",
+  "policy_changed_at": "ISO time, set when the text changed since the last analysis",
+  "dropped_quotes": 0
 }
 ```
+
+The TypeScript source of truth is `lib/policy/types.ts` (`PolicyAnalysis` for this
+stored shape, `ChunkAnalysisSchema` for what Claude returns per chunk).
+`user_controls` lists only settings the policy explicitly offers, each with a quote; a
+`url` is kept only if it appears in the policy text.
 
 `status` values: `ok`, `policy_not_found`, `needs_browser`, `analysis_failed`.
 
