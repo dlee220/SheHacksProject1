@@ -1,5 +1,4 @@
 import { Intro } from "@/components/ui";
-import { APP_NAME } from "@/lib/config";
 
 const TOPICS: [string, string][] = [
   ["Digital footprint", "The trail of accounts and information linked to you online. Every sign-up, order and newsletter adds to it."],
@@ -17,11 +16,6 @@ export default function Learn() {
       <div className="panel"><h3>Trusted resources</h3>
         <p><a href="https://www.oaic.gov.au/privacy" target="_blank" rel="noopener noreferrer">OAIC privacy information ↗</a></p>
         <a href="https://haveibeenpwned.com/" target="_blank" rel="noopener noreferrer">Have I Been Pwned ↗</a></div>
-      {/* POST, so a link preview or prefetch can never sign someone out. */}
-      <form action="/auth/sign-out" method="post" className="panel row">
-        <div className="grow"><h3>Signed in</h3><small>Sign out of {APP_NAME} on this device.</small></div>
-        <button type="submit" className="secondary">Sign out</button>
-      </form>
     </>
   );
 }

@@ -15,6 +15,7 @@ const PATHS: Record<string, ReactNode> = {
   news: <><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M7 8h4v4H7zM14 8h4M14 12h4M7 16h11" /></>,
   spark: <path d="M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z" />,
   mail: <><rect x="2" y="5" width="20" height="14" rx="3" /><path d="M3 7l9 7 9-7" /></>,
+  user: <><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4 4-6 8-6s8 2 8 6" /></>,
 };
 
 export function Icon({ name }: { name: keyof typeof PATHS | string }) {

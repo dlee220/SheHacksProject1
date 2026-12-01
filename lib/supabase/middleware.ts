@@ -3,7 +3,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { appUrl } from "../config";
 
 /** Pages that need a signed-in user. API routes check auth themselves and return 401. */
-const PROTECTED = ["/footprint", "/accounts", "/radar", "/learn", "/connect", "/scan", "/smoke", "/dashboard"];
+const PROTECTED = ["/footprint", "/accounts", "/radar", "/learn", "/connect", "/scan", "/smoke", "/dashboard", "/settings"];
 
 /**
  * Refreshes the Supabase session cookie on every request (per @supabase/ssr docs)
