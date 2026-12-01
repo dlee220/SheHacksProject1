@@ -19,12 +19,12 @@ const policy = (json: unknown, url: string) =>
 export function previewData(): AppData {
   const rows = [
     { id: "acc-sephora", domain: "sephora.com.au", company_name: "Sephora", status: "confirmed", risk_score: 45, risk_level: "medium",
-      monitored: true, decision: "keep", email_count: 2, first_seen: "2024-03-02T00:00:00Z", last_seen: "2024-09-14T00:00:00Z", signals: ["verify", "birthday"],
+      monitored: true, decision: "delete", email_count: 2, first_seen: "2024-03-02T00:00:00Z", last_seen: "2024-09-14T00:00:00Z", signals: ["verify", "birthday"],
       pii_findings: [{ type: "dob", source: "email", evidence: "Birthday email, 14 Sep 2024", seen_at: "2024-09-14" }] },
     { id: "acc-instagram", domain: "instagram.com", company_name: "Instagram", status: "confirmed", risk_score: 40, risk_level: "medium",
       monitored: true, decision: "keep", email_count: 6, first_seen: "2019-05-01T00:00:00Z", last_seen: "2026-11-20T00:00:00Z", signals: ["verify", "security"], pii_findings: [] },
     { id: "acc-pinterest", domain: "pinterest.com", company_name: "Pinterest", status: "confirmed", risk_score: 35, risk_level: "medium",
-      monitored: true, decision: "later", email_count: 3, first_seen: "2021-02-01T00:00:00Z", last_seen: "2025-01-10T00:00:00Z", signals: ["verify"], pii_findings: [] },
+      monitored: true, decision: "delete", email_count: 3, first_seen: "2021-02-01T00:00:00Z", last_seen: "2025-01-10T00:00:00Z", signals: ["verify"], pii_findings: [] },
     { id: "acc-kmart", domain: "kmart.com.au", company_name: "Kmart", status: "confirmed", risk_score: 45, risk_level: "medium",
       monitored: false, decision: "keep", email_count: 4, first_seen: "2025-06-01T00:00:00Z", last_seen: "2026-10-03T00:00:00Z", signals: ["shipping", "receipt"],
       pii_findings: [{ type: "address", source: "email", evidence: "Shipping notice, 3 Oct 2026", seen_at: "2026-10-03" }] },
@@ -42,7 +42,10 @@ export function previewData(): AppData {
     "sephora.com.au": [{ name: "Sephora", title: "Sephora", date: "2017-01-09", dataClasses: ["Dates of birth", "Email addresses", "Ethnicities", "Genders", "Names", "Physical attributes"] }],
     "instagram.com": [{ name: "Instagram", title: "Instagram", date: "2026-01-07", dataClasses: ["Display names", "Email addresses", "Geographic locations", "Phone numbers", "Usernames"] }],
   };
-  const accounts = rows.map((r) => toAccountVM(r, policies[r.domain], breaches[r.domain] ?? []));
+  const deletions: Record<string, Record<string, unknown>> = {
+    "acc-sephora": { status: "requested", sent_at: "2026-11-28T00:00:00Z", follow_up_at: "2026-12-28T00:00:00Z" },
+  };
+  const accounts = rows.map((r) => toAccountVM(r, policies[r.domain], breaches[r.domain] ?? [], deletions[r.id]));
   return {
     userEmail: "jane.demo@gmail.com",
     accounts,

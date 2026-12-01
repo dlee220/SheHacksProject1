@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { loadAppData } from "@/lib/app-data";
 import { adviceFor } from "@/lib/advice";
+import { deletionMailto } from "@/lib/deletion";
 import { BackButton } from "@/components/chrome";
 import { Intro, safeHref } from "@/components/ui";
 import { Checklist } from "@/components/alerts";
@@ -12,8 +13,7 @@ export default async function Guidance({ params }: { params: Promise<{ id: strin
   if (!a) notFound();
   const advice = adviceFor(a);
   const d = advice.deletion;
-  const mailto = d.email ? `mailto:${d.email}?subject=${encodeURIComponent(`Request to delete my ${a.name} account`)}&body=${encodeURIComponent(
-    `Hello,\n\nPlease delete my ${a.name} account and the personal information you hold about me, and stop sharing it with third parties. Please confirm in writing when this is done.\n\nThe email address on my account is: [your account email]\n\nThank you.`)}` : null;
+  const mailto = d.email ? deletionMailto(a.name, d.email) : null;
 
   return (
     <>

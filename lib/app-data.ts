@@ -26,7 +26,7 @@ export function isPreview(): boolean {
 
 type Row = Record<string, unknown>;
 
-export function toAccountVM(row: Row, policy: { analysis: PolicyAnalysis | null; fetched_at: string | null } | undefined, breaches: BreachVM[]): AccountVM {
+export function toAccountVM(row: Row, policy: { analysis: PolicyAnalysis | null; fetched_at: string | null } | undefined, breaches: BreachVM[], deletion: Row | undefined = undefined): AccountVM {
   const name = String(row.company_name);
   const findings = (row.pii_findings as Row[] | undefined) ?? [];
   const analysis = policy?.analysis ?? null;
@@ -51,6 +51,11 @@ export function toAccountVM(row: Row, policy: { analysis: PolicyAnalysis | null;
     policyStatus: analysis?.status ?? null,
     policyCheckedAt: policy?.fetched_at ?? null,
     breaches,
+    deletion: deletion ? {
+      status: (["not_started", "requested", "confirmed_deleted", "no_response"].includes(String(deletion.status)) ? deletion.status : "not_started") as "not_started",
+      sentAt: (deletion.sent_at as string) ?? null,
+      followUpAt: (deletion.follow_up_at as string) ?? null,
+    } : null,
   };
 }
 
@@ -64,12 +69,15 @@ async function loadAppDataUncached(): Promise<AppData | null> {
   if (!user) return null;
 
   // Reads go through the user's own session, so row-level security applies.
-  const [accRes, mbRes, revRes] = await Promise.all([
+  const [accRes, mbRes, revRes, delRes] = await Promise.all([
     supabase.from("accounts").select("*, pii_findings(type, source, evidence, seen_at)").neq("status", "not_mine")
       .order("risk_score", { ascending: false }),
     supabase.from("mailboxes").select("id, email, verified_via, verified_at, scan_enabled, last_scan_at").order("created_at"),
     supabase.from("alert_reviews").select("alert_key"), // table may not exist before migration 003: treated as empty
+    supabase.from("deletion_requests").select("account_id, status, sent_at, follow_up_at, created_at").order("created_at"),
   ]);
+  // Latest request per account wins.
+  const deletionBy = new Map(((delRes.data ?? []) as Row[]).map((d) => [String(d.account_id), d]));
   const rows = (accRes.data ?? []) as Row[];
   const domains = [...new Set(rows.map((r) => String(r.domain)))];
 
@@ -81,7 +89,8 @@ async function loadAppDataUncached(): Promise<AppData | null> {
 
   const accounts = rows.map((r) => toAccountVM(r, policyBy.get(String(r.domain)),
     ((catalogue.get(String(r.domain)) ?? []) as { Name: string; Title: string; BreachDate: string; DataClasses: string[] }[])
-      .map((b) => ({ name: b.Name, title: b.Title, date: b.BreachDate, dataClasses: b.DataClasses }))));
+      .map((b) => ({ name: b.Name, title: b.Title, date: b.BreachDate, dataClasses: b.DataClasses })),
+    deletionBy.get(String(r.id))));
 
   return {
     userEmail: user.email ?? "",
@@ -96,9 +105,12 @@ async function loadAppDataUncached(): Promise<AppData | null> {
   };
 }
 
-/** Alerts that count as "new": for monitored accounts and not yet reviewed. */
+/**
+ * Alerts that count as "new" (the bell badge): breaches and policy changes for watched
+ * accounts, not yet reviewed. Recommended reviews wait on the Radar without counting.
+ */
 export function openAlerts(d: Pick<AppData, "alerts" | "accounts" | "reviewed">): AlertVM[] {
   const monitored = new Set(d.accounts.filter((a) => a.monitored).map((a) => a.id));
   const reviewed = new Set(d.reviewed);
-  return d.alerts.filter((e) => monitored.has(e.accountId) && !reviewed.has(e.key));
+  return d.alerts.filter((e) => e.type !== "Recommended reviews" && monitored.has(e.accountId) && !reviewed.has(e.key));
 }
