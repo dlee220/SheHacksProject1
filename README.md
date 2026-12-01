@@ -188,6 +188,12 @@ client, then `npm run dev`.
   encrypted cookie for up to an hour and are revoked right after the scan.
 - Breach lookups only run on verified addresses.
 
+## Where it runs
+Server code (scans, policy analysis, page data) runs in Vercel's **Sydney region** (`syd1`,
+set in `vercel.json`), next to the Supabase project (create it in Sydney too). Emails are
+processed there in memory and never stored. The tiny session-refresh middleware runs on
+Vercel's edge network near each visitor; it handles only the sign-in cookie, never email.
+
 ## Scan limits
 Defaults: last 36 months, up to 1,500 messages (`SCAN_MONTHS`, `SCAN_MAX_MESSAGES`).
 The scan route asks for up to 300 seconds; check your Vercel plan's function limit
