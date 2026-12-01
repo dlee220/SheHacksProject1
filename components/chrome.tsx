@@ -14,9 +14,12 @@ export function Header({ bell, unread = 0 }: { bell: boolean; unread?: number })
         <img src="/logo.svg" alt="" />optaway.
       </Link>
       {bell && (
-        <Link className="secondary" href="/radar" aria-label={unread ? `Radar, ${unread} new updates` : "Radar"}>
-          <Icon name="bell" />{unread > 0 && <span className="badge" aria-hidden="true">{unread}</span>}
-        </Link>
+        <div className="row" style={{ gap: 8 }}>
+          <Link className="secondary" href="/settings" aria-label="Settings and sign out"><Icon name="user" /></Link>
+          <Link className="secondary" href="/radar" aria-label={unread ? `Radar, ${unread} new updates` : "Radar"}>
+            <Icon name="bell" />{unread > 0 && <span className="badge" aria-hidden="true">{unread}</span>}
+          </Link>
+        </div>
       )}
     </header>
   );
