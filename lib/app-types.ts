@@ -32,6 +32,7 @@ export interface AccountVM {
   policyStatus: PolicyAnalysis["status"] | null;
   policyCheckedAt: string | null;
   breaches: BreachVM[];
+  deletion: import("./deletion").DeletionInfo | null;
 }
 
 export interface MailboxVM {

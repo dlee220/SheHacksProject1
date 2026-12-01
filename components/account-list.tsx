@@ -6,7 +6,10 @@ import { useRouter } from "next/navigation";
 import type { AccountVM } from "@/lib/app-types";
 import { LogoTile, RiskTag, Tag } from "./ui";
 
-export type ListAccount = Pick<AccountVM, "id" | "name" | "category" | "tile" | "risk" | "monitored" | "decision" | "status"> & { hasUpdate: boolean };
+export type ListAccount = Pick<AccountVM, "id" | "name" | "category" | "tile" | "risk" | "monitored" | "decision" | "status"> & {
+  hasUpdate: boolean;
+  deletion: { text: string; tag: string | null; tone: "" | "green" | "amber" | "red" } | null;
+};
 
 /** Save one account change (monitoring, decision, mine/not mine), then refresh the page data. */
 export async function patchAccount(id: string, body: object): Promise<string | null> {
@@ -34,10 +37,14 @@ export function MonitorToggle({ id, name, on }: { id: string; name: string; on: 
   );
 }
 
-export function AccountList({ accounts, categories, manage = false }: { accounts: ListAccount[]; categories: string[]; manage?: boolean }) {
+export function AccountList({ accounts, categories, manage = false, initialTab = "All", progress }: {
+  accounts: ListAccount[]; categories: string[]; manage?: boolean;
+  initialTab?: "All" | "Watching" | "To delete";
+  progress?: { text: string; percent: number; done: string } | null;
+}) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("All");
-  const [filter, setFilter] = useState<"All" | "Watching" | "To delete">("All");
+  const [filter, setFilter] = useState<"All" | "Watching" | "To delete">(initialTab);
   const matches = accounts.filter((a) =>
     (category === "All" || a.category === category) &&
     a.name.toLowerCase().includes(query.toLowerCase()) &&
@@ -45,15 +52,25 @@ export function AccountList({ accounts, categories, manage = false }: { accounts
 
   return (
     <>
-      <input aria-label="Search your accounts" placeholder="Search your accounts" value={query} onChange={(e) => setQuery(e.target.value)} />
-      <select aria-label="Category" value={category} onChange={(e) => setCategory(e.target.value)}>
-        {["All", ...categories].map((c) => <option key={c}>{c}</option>)}
-      </select>
+      {accounts.length > 8 && (
+        <>
+          <input aria-label="Search your accounts" placeholder="Search your accounts" value={query} onChange={(e) => setQuery(e.target.value)} />
+          <select aria-label="Category" value={category} onChange={(e) => setCategory(e.target.value)}>
+            {["All", ...categories].map((c) => <option key={c}>{c}</option>)}
+          </select>
+        </>
+      )}
       {manage && (
         <div className="tabs" role="tablist">
           {(["All", "Watching", "To delete"] as const).map((t) => (
             <button key={t} role="tab" aria-selected={filter === t} className={filter === t ? "on" : undefined} onClick={() => setFilter(t)}>{t}</button>
           ))}
+        </div>
+      )}
+      {filter === "To delete" && progress && (
+        <div className="panel">
+          <div className="row"><div className="grow"><h3>Deletion progress</h3><small>{progress.text}</small></div><b style={{ fontSize: 22 }}>{progress.done}</b></div>
+          <div className="bar"><div style={{ width: `${progress.percent}%` }} /></div>
         </div>
       )}
       <div className="panel">
@@ -62,17 +79,20 @@ export function AccountList({ accounts, categories, manage = false }: { accounts
             <Link className="plain" href={`/accounts/${a.id}`} tabIndex={-1}><LogoTile tile={a.tile} /></Link>
             <Link className="plain grow" href={`/accounts/${a.id}`}>
               <h3>{a.name}</h3>
-              <small>{a.category}{a.decision === "delete" ? " · Deletion planned" : ""}</small>
-              <div style={{ marginTop: 4 }}>
-                <RiskTag level={a.risk.level} />
-                {a.status === "potential" && <Tag>Not sure</Tag>}
-                {a.hasUpdate && <Tag tone="amber">New update</Tag>}
-              </div>
+              <small>{a.category}{a.deletion ? ` · ${a.deletion.text}` : ""}</small>
+              {(a.risk.level === "high" || a.status === "potential" || a.hasUpdate || a.deletion?.tag) && (
+                <div style={{ marginTop: 4 }}>
+                  {a.risk.level === "high" && <RiskTag level="high" />}
+                  {a.status === "potential" && <Tag>Not sure</Tag>}
+                  {a.hasUpdate && <Tag tone="amber">New update</Tag>}
+                  {a.deletion?.tag && <Tag tone={a.deletion.tone}>{a.deletion.tag}</Tag>}
+                </div>
+              )}
             </Link>
             {manage ? <MonitorToggle id={a.id} name={a.name} on={a.monitored} /> : <span aria-hidden="true">›</span>}
           </div>
         ))}
-        {!matches.length && <p>{accounts.length ? "No matching accounts." : "No accounts yet. Connect your email to find them."}</p>}
+        {!matches.length && <p>{filter === "To delete" ? "Nothing planned yet. Choose \"Plan to delete it\" on an account to start." : accounts.length ? "No matching accounts." : "No accounts yet. Connect your email to find them."}</p>}
       </div>
     </>
   );

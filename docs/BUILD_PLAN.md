@@ -31,6 +31,8 @@ Built from the designer's prototype (`docs/design/prototype/`), ported to Next.j
   guidance (settings + deletion route via the user's own mail app), updates, decision.
 - [x] Radar: breaches (HIBP catalogue), policy changes, reviews; mark reviewed.
 - [x] Learn. Migration 003 (decision, monitored, alert_reviews).
+- [x] Round 2 (mockups approved first): radar dots per company, answer-first Footprint
+  grouped by advice, calmer badge (breaches + policy changes only), combined review cards.
 - [ ] PWA manifest/icons; Terms of service summaries; notifications.
 
 ## Phase 2 – Policy analysis
@@ -68,6 +70,8 @@ Design and rules: `.claude/skills/policy-analysis/`. Code: `lib/policy/`.
 - [ ] Later: headless browser for JS-only policies; PDF policies.
 
 ## Phase 3 – Deletion ("How do I delete it?")
+- [x] Deletion tracker: planned → sent → waiting (30-day follow-up email) → confirmed /
+  no response (OAIC complaint link); progress on Footprint and Accounts (`lib/deletion.ts`).
 - Deletion route per account, best first:
   1. `deletion_url` from the policy analysis
   2. JustDeleteMe dataset (GitHub; check its licence before bundling)

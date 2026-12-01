@@ -12,10 +12,10 @@ export default async function RadarPage() {
   const open = openAlerts(data).length;
   return (
     <>
-      <Intro eyebrow="Live radar" title="Your privacy, in view.">Breaches, policy changes and things worth reviewing, for the companies you watch.</Intro>
+      <Intro eyebrow="Live radar" title="Your privacy, in view.">Breaches and policy changes count as new. Reviews wait here until you&apos;re ready.</Intro>
       <div className="panel row">
-        <div className="grow"><Tag tone="green">Watching</Tag><h1>{watched.length}</h1><small>{watched.length === 1 ? "company" : "companies"} in view · {open} new {open === 1 ? "update" : "updates"}</small></div>
-        <div style={{ width: 135 }}><Radar big="●" small="radar" animate id="rd" /></div>
+        <div className="grow"><Tag tone="green">Watching</Tag><h1>{watched.length}</h1><small>{watched.length === 1 ? "company" : "companies"} in view · {open} new</small></div>
+        <div style={{ width: 135 }}><Radar big="●" small="radar" id="rd" /></div>
       </div>
       <h2>What needs your attention</h2>
       <RadarList items={items} types={ALERT_TYPES} />

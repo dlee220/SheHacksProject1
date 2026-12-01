@@ -66,6 +66,8 @@ If a feature doesn't serve one of those, it waits.
 - `lib/alerts.ts`: Radar alerts from breaches, policy changes and policy reviews
 - `lib/policy-view.ts`: policy analysis → plain-language points with quotes
 - `lib/categories.ts`: company categories and placeholder logo tiles
+- `lib/deletion.ts`: deletion tracking stages, progress, request/follow-up emails (mailto)
+- `lib/footprint.ts`: "where your information is" summary, advice groups, radar placement
 - `app/(onboarding)/*`: welcome, login, connect, scan · `app/(main)/*`: footprint, accounts, radar, learn
 - `components/*`: UI ported from the prototype · `app/smoke`: old backend smoke-test page
 - `app/api/*`: route handlers (see README table)

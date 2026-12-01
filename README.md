@@ -146,6 +146,7 @@ client, then `npm run dev`.
 | `POST /auth/sign-out` | Sign out |
 | `GET /smoke` | Backend smoke-test page (raw JSON); `/dashboard` redirects to `/footprint` |
 | `POST /api/alerts/review` `{ key, reviewed }` | Mark a Radar alert reviewed |
+| `POST /api/deletion` `{ accountId, action }` | Track a deletion the user does themselves: sent / deleted / no_response / reset |
 | `GET /api/mailboxes/google/start` | Connect a Gmail account (repeat to add more) |
 | `GET /api/mailboxes/google/callback` | OAuth return; puts the one-time access token in an encrypted cookie |
 | `POST /api/mailboxes/email` `{ email }` | Add another address and email it a code |
@@ -220,8 +221,12 @@ Gmail connection and one-time scan, real accounts (confirmed / not sure), policy
 with exact quotes, keep/delete advice (`lib/advice.ts`), Radar alerts from real breaches and
 policies (`lib/alerts.ts`), saved monitoring and decisions. Requires
 `supabase/migrations/003_account_preferences.sql`.
-Not built yet: push/email notifications, Terms of service summaries, Outlook, the
-deletion-request tracking flow (Phase 3).
+Footprint answers "where is my information" first (proven by emails vs. "may collect"),
+shows every company as a dot on the radar (closer = act sooner) and groups the list by
+advice. Deletions are tracked: planned → request sent (from the user's own mail app) →
+waiting (follow-up after 30 days) → confirmed, with progress on Footprint and Accounts.
+The bell counts only breaches and policy changes; reviews wait on the Radar.
+Not built yet: push/email notifications, Terms of service summaries, Outlook.
 
 ## Next steps
 1. UI polish from real use; PWA manifest and icons.

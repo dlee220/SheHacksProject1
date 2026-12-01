@@ -2,6 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { loadAppData, openAlerts } from "@/lib/app-data";
 import { adviceFor, VERDICT_LABEL } from "@/lib/advice";
+import { deletionMailto, deletionStage, followUpMailto } from "@/lib/deletion";
+import { DeletionTracker } from "@/components/deletion-tracker";
 import { KIND_LABEL, type MessageKind } from "@/lib/detect";
 import { formatDateAU } from "@/lib/policy-view";
 import { BackButton } from "@/components/chrome";
@@ -16,6 +18,7 @@ export default async function AccountHub({ params }: { params: Promise<{ id: str
   if (!a) notFound();
   const alert = openAlerts(data).find((e) => e.accountId === a.id);
   const advice = adviceFor(a);
+  const stage = deletionStage(a);
   const tone = advice.verdict === "consider_deleting" ? "red" : advice.verdict === "tighten" ? "amber" : advice.verdict === "low_concern" ? "green" : "";
 
   return (
@@ -52,6 +55,16 @@ export default async function AccountHub({ params }: { params: Promise<{ id: str
         <Link className="link" href={`/accounts/${a.id}/guidance`}>{advice.verdict === "consider_deleting" ? "How to delete it ›" : "What you can do ›"}</Link>
         <small style={{ display: "block" }}>A suggestion to help you decide. You make the call.</small>
       </div>
+
+      {stage !== "none" && (
+        <>
+          <h2>Deleting your account</h2>
+          <DeletionTracker accountId={a.id} company={a.name} stage={stage} sentAt={a.deletion?.sentAt ?? null} followUpAt={a.deletion?.followUpAt ?? null}
+            route={advice.deletion}
+            requestMailto={advice.deletion.email ? deletionMailto(a.name, advice.deletion.email) : null}
+            followUpMailto={advice.deletion.email ? followUpMailto(a.name, advice.deletion.email, a.deletion?.sentAt ?? null) : null} />
+        </>
+      )}
 
       <h2>Explore your privacy</h2>
       <div className="panel">
