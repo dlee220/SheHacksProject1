@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { inDemoBrowser } from "@/lib/demo";
 import type { AccountVM } from "@/lib/app-types";
 import { LogoTile, RiskTag, Tag } from "./ui";
 
@@ -13,6 +14,7 @@ export type ListAccount = Pick<AccountVM, "id" | "name" | "category" | "tile" | 
 
 /** Save one account change (monitoring, decision, mine/not mine), then refresh the page data. */
 export async function patchAccount(id: string, body: object): Promise<string | null> {
+  if (inDemoBrowser()) return null; // demo: keep the change on screen only
   const res = await fetch(`/api/accounts/${encodeURIComponent(id)}`, {
     method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify(body),
   });

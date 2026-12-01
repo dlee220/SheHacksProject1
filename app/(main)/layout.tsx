@@ -9,6 +9,12 @@ export default async function MainLayout({ children }: { children: React.ReactNo
   return (
     <>
       <Header bell unread={openAlerts(data).length} />
+      {data.demo && (
+        <form action="/demo/exit" method="post" className="demo-bar" role="note">
+          <span><strong>Demo</strong> · sample data, nothing is saved</span>
+          <button type="submit" className="link">Exit demo</button>
+        </form>
+      )}
       <main>{children}</main>
       <BottomNav />
     </>

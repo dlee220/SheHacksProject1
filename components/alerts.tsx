@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { DEMO_NOTE, inDemoBrowser } from "@/lib/demo";
 import type { AlertVM } from "@/lib/alerts";
 import { LogoTile, Tag, safeHref } from "./ui";
 
@@ -25,6 +26,7 @@ export function ReviewButton({ alertKey, reviewed }: { alertKey: string; reviewe
   return (
     <>
       <button className="primary" disabled={busy} onClick={async () => {
+        if (inDemoBrowser()) { setErr(DEMO_NOTE); return; }
         setBusy(true); setErr(null);
         const res = await fetch("/api/alerts/review", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ key: alertKey, reviewed: !reviewed }) });
         if (!res.ok) { setErr((await res.json().catch(() => ({}))).error ?? "Couldn't save that"); setBusy(false); return; }

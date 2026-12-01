@@ -1,7 +1,10 @@
 import Link from "next/link";
 import { Intro, Radar, Section, PrimaryLink } from "@/components/ui";
+import { APP_NAME } from "@/lib/config";
+import { demoEnabled } from "@/lib/demo";
 
 export default function Welcome() {
+  const demo = demoEnabled();
   return (
     <>
       <Intro eyebrow="Personal privacy, reimagined" title={<>Your data.<br />Your choice.</>}>
@@ -16,7 +19,9 @@ export default function Welcome() {
         <Section icon="shield" title="Stay one step ahead" desc="Breaches and policy changes for the accounts you choose." />
       </div>
       <PrimaryLink href="/connect">Connect your email</PrimaryLink>
-      <Link className="link full center" href="/login">I&apos;ve used Optaway before: sign in</Link>
+      <Link className="link full center" href="/login">I&apos;ve used {APP_NAME} before: sign in</Link>
+      {/* A route handler (sets the demo cookie), so a plain <a>, not a prefetching <Link>. */}
+      {demo && <a className="link full center" href="/demo">Just looking? Try the demo with sample data</a>}
     </>
   );
 }

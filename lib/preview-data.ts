@@ -47,11 +47,12 @@ export function previewData(): AppData {
   };
   const accounts = rows.map((r) => toAccountVM(r, policies[r.domain], breaches[r.domain] ?? [], deletions[r.id]));
   return {
-    userEmail: "jane.demo@gmail.com",
+    userEmail: "jane@example.com",
     accounts,
     alerts: alertsFor(accounts, new Date("2026-12-01").getTime()),
     reviewed: [],
-    mailboxes: [{ id: "mb-1", email: "jane.demo@gmail.com", verifiedVia: "google", verified: true, scanEnabled: true, lastScanAt: "2026-11-30T23:14:18Z" }],
+    mailboxes: [{ id: "mb-1", email: "jane@example.com", verifiedVia: "google", verified: true, scanEnabled: true, lastScanAt: "2026-11-30T23:14:18Z" }],
     preview: true,
+    demo: false,
   };
 }
