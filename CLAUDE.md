@@ -35,7 +35,7 @@ If a feature doesn't serve one of those, it waits.
 - Have I Been Pwned API v3
 - Resend for verification codes
 - Claude API for privacy-policy analysis and deletion letters
-- Deploy: Vercel
+- Deploy: Vercel, functions pinned to Sydney (`vercel.json` → `syd1`)
 
 ## Commands
 - `npm run typecheck`: must pass before finishing any task
