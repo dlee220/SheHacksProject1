@@ -126,7 +126,15 @@ Terms of Service summaries, and a native app.
 
 ## Credits
 
-Built by our team at SheHacks 2026. The visual design and user journey come from our
-designer's prototype in [`docs/design/prototype/`](docs/design/prototype/). Breach data
+Built at SheHacks 2026 by:
+
+| Role | Team member |
+|---|---|
+| UI/UX design (Hipster) | Andrea Jansen, Serena Wong |
+| Project coordination (Hustler) | Jessica Zou |
+| Development (Hacker) | Amy Lee |
+
+The visual design and user journey come from Andrea and Serena's prototype in
+[`docs/design/prototype/`](docs/design/prototype/). Breach data
 from [Have I Been Pwned](https://haveibeenpwned.com). Company logos are generic letter
 tiles, not brand artwork.
