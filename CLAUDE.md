@@ -26,7 +26,7 @@ If a feature doesn't serve one of those, it waits.
   secrets and can't reach Supabase, Google or the deployed app. Verify with typecheck,
   tests and `npm run build`; for UI, use Playwright screenshots with mocked data. The
   user tests real flows on the Vercel production URL and pastes back results.
-- See `docs/BUILD_PLAN.md` for the task order and `docs/PROMPTS.md` for the phases.
+- Build history: `docs/archive/BUILD_PLAN.md` (task order) and `docs/archive/PROMPTS.md` (phases).
 
 ## Stack
 - Next.js 15 (App Router) + TypeScript + plain CSS (`app/globals.css`, the designer's system; no Tailwind)
@@ -69,8 +69,12 @@ If a feature doesn't serve one of those, it waits.
 - `lib/deletion.ts`: deletion tracking stages, progress, request/follow-up emails (mailto)
 - `lib/footprint.ts`: "where your information is" summary, advice groups, radar placement
 - `app/(onboarding)/*`: welcome, login, connect, scan · `app/(main)/*`: footprint, accounts, radar, learn
-- `components/*`: UI ported from the prototype · `app/smoke`: old backend smoke-test page
-- `app/api/*`: route handlers (see README table)
+- `components/*`: UI ported from the prototype
+- `app/api/*`: route handlers (see the API table in `docs/SETUP.md`)
+- `lib/demo.ts` + `app/demo`: public demo (`/demo`) with the invented sample data in
+  `lib/preview-data.ts`; no database, nothing saved, APIs still require sign-in.
+  `OPTAWAY_PUBLIC_DEMO=0` turns it off. Never let demo mode read real rows.
+- `README.md` is the portfolio overview; setup and technical notes are in `docs/SETUP.md`
 
 ## Hard rules (privacy product: these are non-negotiable)
 1. **Never store email bodies, snippets or subjects.** Only store derived labels like

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { DEMO_NOTE, inDemoBrowser } from "@/lib/demo";
 import type { DeletionStage } from "@/lib/deletion";
 import { safeHref } from "./ui";
 
@@ -26,6 +27,7 @@ export function DeletionTracker(p: Props) {
   const method = p.route.method === "not_stated" ? "form" : p.route.method;
 
   async function act(action: "sent" | "deleted" | "no_response" | "reset") {
+    if (inDemoBrowser()) { setErr(DEMO_NOTE); return; }
     setBusy(true); setErr(null);
     const res = await fetch("/api/deletion", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ accountId: p.accountId, action, method }) });
     if (!res.ok) setErr((await res.json().catch(() => ({}))).error ?? "Couldn't save that");

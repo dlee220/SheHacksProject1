@@ -14,10 +14,10 @@ export default async function Settings() {
       <Intro eyebrow="Settings" title={`Your ${APP_NAME}.`}>Your sign-in, connected email and what we keep.</Intro>
 
       {/* POST, so a link preview or prefetch can never sign someone out. */}
-      <form action="/auth/sign-out" method="post" className="panel row">
+      <form action={data.demo ? "/demo/exit" : "/auth/sign-out"} method="post" className="panel row">
         <span className="sectionicon"><Icon name="user" /></span>
-        <div className="grow"><small>Signed in as</small><h3 style={{ overflowWrap: "anywhere" }}>{data.userEmail}</h3></div>
-        <button type="submit" className="secondary">Sign out</button>
+        <div className="grow"><small>{data.demo ? "Demo account" : "Signed in as"}</small><h3 style={{ overflowWrap: "anywhere" }}>{data.userEmail}</h3></div>
+        <button type="submit" className="secondary">{data.demo ? "Exit demo" : "Sign out"}</button>
       </form>
 
       <h2>Email connections</h2>

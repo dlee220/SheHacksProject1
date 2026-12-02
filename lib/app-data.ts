@@ -1,4 +1,6 @@
 import { cache } from "react";
+import { cookies } from "next/headers";
+import { DEMO_COOKIE, isDemoCookie } from "./demo";
 import { createClient } from "./supabase/server";
 import { breachesForDomains, getAllBreaches } from "./hibp";
 import { categoryFor, logoTile } from "./categories";
@@ -14,6 +16,8 @@ export interface AppData {
   reviewed: string[];
   mailboxes: MailboxVM[];
   preview: boolean;
+  /** Public demo (sample data, nothing saved). Screens show a "Demo" label. */
+  demo: boolean;
 }
 
 /**
@@ -66,7 +70,13 @@ async function loadAppDataUncached(): Promise<AppData | null> {
 
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return null;
+  if (!user) {
+    // Public demo: invented sample data only, never a real user's rows.
+    if (isDemoCookie((await cookies()).get(DEMO_COOKIE)?.value)) {
+      return { ...(await import("./preview-data")).previewData(), demo: true };
+    }
+    return null;
+  }
 
   // Reads go through the user's own session, so row-level security applies.
   const [accRes, mbRes, revRes, delRes] = await Promise.all([
@@ -102,6 +112,7 @@ async function loadAppDataUncached(): Promise<AppData | null> {
       verified: Boolean(m.verified_at), scanEnabled: Boolean(m.scan_enabled), lastScanAt: (m.last_scan_at as string) ?? null,
     })),
     preview: false,
+    demo: false,
   };
 }
 
