@@ -134,7 +134,7 @@ Built at SheHacks 2026 by:
 | Project coordination (Hustler) | Jessica Zou |
 | Development (Hacker) | Amy Lee |
 
-The visual design and user journey come from Andrea and Serena's prototype in
+The visual design and user journey come from Andrea's prototype in
 [`docs/design/prototype/`](docs/design/prototype/). Breach data
 from [Have I Been Pwned](https://haveibeenpwned.com). Company logos are generic letter
 tiles, not brand artwork.
